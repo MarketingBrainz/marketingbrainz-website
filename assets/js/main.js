@@ -101,6 +101,7 @@ function buildFooter() {
                 <span>&copy; ${new Date().getFullYear()} Marketing Brainz. Alle rechten voorbehouden.</span>
                 <div class="footer-bottom-links">
                     <a href="privacy.html">Privacybeleid</a>
+                    <a href="#" data-cookie-settings>Cookie-instellingen</a>
                 </div>
                 <div class="footer-socials">${socials}</div>
             </div>
@@ -260,6 +261,55 @@ function initBrain() {
     window.addEventListener('resize', () => { resize(); createNodes(); });
 }
 
+/* ----- 5b. COOKIEBANNER (Google Consent Mode v2) ----- */
+const CONSENT_KEY = 'mb_cookie_consent';
+
+function setConsent(choice) {
+    try { localStorage.setItem(CONSENT_KEY, choice); } catch (e) {}
+    if (typeof gtag === 'function') {
+        gtag('consent', 'update', { analytics_storage: choice === 'accepted' ? 'granted' : 'denied' });
+    }
+    (window.dataLayer = window.dataLayer || []).push({ event: 'cookie_consent_update', cookie_consent: choice });
+}
+
+function showCookieBanner() {
+    if (document.getElementById('cookie-banner')) return;
+    const el = document.createElement('div');
+    el.id = 'cookie-banner';
+    el.className = 'cookie-banner';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-live', 'polite');
+    el.setAttribute('aria-label', 'Cookietoestemming');
+    el.innerHTML = `
+        <div class="cookie-text">
+            <strong>Mogen we cookies gebruiken? 🍪</strong>
+            <p>We gebruiken analytische cookies (Google Analytics) om te zien hoe onze website wordt gebruikt en hem te verbeteren. Dat doen we alleen als jij dat goed vindt. <a href="privacy.html">Lees meer</a></p>
+        </div>
+        <div class="cookie-actions">
+            <button type="button" class="btn btn-s" data-consent="declined">Alleen noodzakelijk</button>
+            <button type="button" class="btn btn-p" data-consent="accepted">Accepteren</button>
+        </div>`;
+    el.addEventListener('click', e => {
+        const btn = e.target.closest('[data-consent]');
+        if (!btn) return;
+        setConsent(btn.dataset.consent);
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 300);
+    });
+    document.body.appendChild(el);
+    requestAnimationFrame(() => el.classList.add('show'));
+}
+
+function initCookieBanner() {
+    let stored = null;
+    try { stored = localStorage.getItem(CONSENT_KEY); } catch (e) {}
+    if (!stored) showCookieBanner();
+    document.addEventListener('click', e => {
+        if (e.target.closest('[data-cookie-settings]')) { e.preventDefault(); showCookieBanner(); }
+    });
+}
+
+
 /* ----- 6. START ----- */
 document.addEventListener('DOMContentLoaded', () => {
     initChrome();
@@ -268,4 +318,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaq();
     initContactForm();
     initBrain();
+    initCookieBanner();
 });

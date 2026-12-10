@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
+    <!-- Consent Mode v2: standaard geen cookies tot er toestemming is -->
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        analytics_storage: 'denied', wait_for_update: 500
+    });
+    try { if (localStorage.getItem('mb_cookie_consent') === 'accepted') {
+        gtag('consent', 'update', { analytics_storage: 'granted' });
+    } } catch (e) {}
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -50,7 +62,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </ul>
         <h2>Cookies en websitestatistieken</h2>
         <p>Onze website gebruikt <strong>Google Tag Manager</strong> en <strong>Google Analytics</strong> om te meten hoe bezoekers de website gebruiken, bijvoorbeeld welke pagina's worden bekeken en hoe bezoekers op de site terechtkomen. Hiervoor worden cookies geplaatst en worden gegevens zoals je IP-adres, browser, apparaat en bezochte pagina's door Google verwerkt. Deze inzichten gebruiken we om onze website en dienstverlening te verbeteren.</p>
-        <p>Je kunt cookies op elk moment weigeren of verwijderen via de instellingen van je browser.</p>
+        <p>Analytische cookies worden pas geplaatst nadat je daar via de cookiebanner toestemming voor geeft. Je kunt je keuze altijd wijzigen via <a href="#" data-cookie-settings style="color:var(--accent-light);">Cookie-instellingen</a> onderaan elke pagina, of cookies verwijderen via de instellingen van je browser.</p>
 
         <h2>Waarvoor en op welke grondslag?</h2>
         <ul>

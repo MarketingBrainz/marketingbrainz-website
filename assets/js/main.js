@@ -45,7 +45,7 @@ function buildNav(active) {
     const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active);
     return `
     <nav class="nav" id="nav">
-        <div class="nav-top"><div class="container"><span>Je weet altijd wie je aan de lijn krijgt: <b>Maurice</b></span><a href="tel:${SITE.phoneRaw}">Bel of app: ${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
+        <div class="nav-top"><div class="container"><a href="tel:${SITE.phoneRaw}">Bel of app: ${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
         <div class="container">
             <a href="index.html" class="nav-logo" aria-label="Marketing Brainz home"><img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz"></a>
             <ul class="nav-links" id="navLinks">
@@ -210,23 +210,6 @@ function initReviews() {
 }
 
 /* "... verandert. Wij veranderen mee." */
-function initWissel() {
-    const el = document.getElementById('wissel');
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const woorden = ['Online marketing', 'Google', 'Je klant', 'Het algoritme', 'Instagram', 'Je concurrent', 'De markt'];
-    let i = 0, zicht = false;
-    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }).observe(el);
-    setInterval(() => {
-        if (!zicht || document.hidden) return;
-        const oud = el.lastElementChild, nieuw = document.createElement('span');
-        nieuw.textContent = woorden[i = (i + 1) % woorden.length];
-        nieuw.className = 'in';
-        el.append(nieuw);
-        nieuw.getBoundingClientRect();
-        nieuw.className = ''; oud.className = 'weg';
-        setTimeout(() => oud.remove(), 650);
-    }, 2400);
-}
 
 /* Werkwijze: de lijn loopt mee met het scrollen */
 function initTijdlijn() { document.querySelectorAll('.tijdlijn').forEach(startTijdlijn); }
@@ -297,6 +280,19 @@ function initBel() {
 }
 
 /* Advertenties per kanaal: de telefoons schuiven door */
+/* Video's in de telefoons spelen alleen als ze in beeld en vooraan staan */
+function initVideo() {
+    const v = [...document.querySelectorAll('.iph video')];
+    if (!v.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const zicht = new Set();
+    const kijk = () => v.forEach(x => {
+        const t = x.closest('.iph'), aan = zicht.has(x) && (t.classList.contains('nu') || t.classList.contains('los'));
+        if (aan && x.paused) { x.currentTime = 0; x.play().catch(() => {}); } else if (!aan && !x.paused) x.pause();
+    });
+    const io = new IntersectionObserver(es => { es.forEach(e => zicht[e.isIntersecting ? 'add' : 'delete'](e.target)); kijk(); }, { threshold: .3 });
+    v.forEach(x => { x.muted = true; io.observe(x); new MutationObserver(kijk).observe(x.closest('.iph'), { attributeFilter: ['class'] }); });
+}
+
 function initKanalen() {
     const el = document.querySelector('.toon');
     if (!el) return;
@@ -318,7 +314,12 @@ function initKanalen() {
     vak.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { vast = true; toon(nu + (d < 0 ? 1 : -1)); } }, { passive: true });
     new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(vak);
-    setInterval(() => { if (zicht && !vast && !document.hidden && !el.matches(':hover')) toon(nu + 1); }, 3600);
+    /* Een video krijgt de tijd om uit te spelen, een foto blijft 4,5 seconden staan */
+    let sinds = Date.now();
+    setInterval(() => {
+        if (!zicht || vast || document.hidden || el.matches(':hover')) { sinds = Date.now(); return; }
+        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 9000 : 4500)) { sinds = Date.now(); toon(nu + 1); }
+    }, 300);
 }
 
 function initFaq() {
@@ -405,10 +406,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initFaq();
     initReviews();
-    initWissel();
     initTijdlijn();
     initChat();
     initKanalen();
+    initVideo();
     initBel();
     initContactForm();
     initCookieBanner();

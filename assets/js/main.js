@@ -42,11 +42,11 @@ const EXPERTISES = [
 /* ----- 2. NAVIGATIE OPBOUWEN ----- */
 function buildNav(active) {
     const sub = EXPERTISES.map(e => `<li><a href="${e.url}">${e.name}</a></li>`).join('');
-    const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active && !e.url.startsWith('ai-'));
+    const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active);
     return `
     <nav class="nav" id="nav">
         <div class="container">
-            <a href="index.html" class="nav-logo" aria-label="Marketing Brainz home"><img src="logo.png" alt="Marketing Brainz"></a>
+            <a href="index.html" class="nav-logo" aria-label="Marketing Brainz home"><img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz"></a>
             <ul class="nav-links" id="navLinks">
                 <li><a href="over-ons.html" class="toplink ${active==='over-ons'?'active':''}">Over ons</a></li>
                 <li class="has-dropdown">
@@ -58,7 +58,6 @@ function buildNav(active) {
                         ${sub}
                     </ul>
                 </li>
-                <li><a href="ai-en-automatisering.html" class="toplink ${active==='ai-en-automatisering.html'?'active':''}">Onze AI-aanpak</a></li>
                 <li><a href="contact.html" class="toplink ${active==='contact'?'active':''}">Contact</a></li>
                 <li><a href="contact.html" class="nav-cta">Keertje brainstormen?</a></li>
             </ul>
@@ -77,8 +76,8 @@ function buildFooter() {
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-brand">
-                    <img src="logo.png" alt="Marketing Brainz">
-                    <p>Jouw fullservice online marketing bureau in Alkmaar. Creatieve mensen, slimme technologie en korte lijntjes.</p>
+                    <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
+                    <p>Jouw fullservice online marketing bureau in Alkmaar. Persoonlijk, data-gedreven en altijd een stap vooruit.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Expertises</h4>
@@ -166,6 +165,11 @@ function initCounters() {
     document.querySelectorAll('.stat-num[data-target]').forEach(el => cobs.observe(el));
 }
 
+function initReviews() {
+    const b = document.getElementById('reviewMore');
+    if (b) b.addEventListener('click', () => { document.querySelector('.review-grid').classList.add('alles'); b.parentElement.remove(); });
+}
+
 function initFaq() {
     document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
         const item = q.closest('.faq-item');
@@ -249,6 +253,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initCounters();
     initFaq();
+    initReviews();
     initContactForm();
     initCookieBanner();
 });

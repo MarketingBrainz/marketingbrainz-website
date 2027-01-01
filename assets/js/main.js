@@ -45,6 +45,7 @@ function buildNav(active) {
     const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active);
     return `
     <nav class="nav" id="nav">
+        <div class="nav-top"><div class="container"><span>Je weet altijd wie je aan de lijn krijgt: <b>Maurice</b></span><a href="tel:${SITE.phoneRaw}">Bel of app: ${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
         <div class="container">
             <a href="index.html" class="nav-logo" aria-label="Marketing Brainz home"><img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz"></a>
             <ul class="nav-links" id="navLinks">
@@ -74,6 +75,7 @@ function buildFooter() {
     return `
     <footer class="footer">
         <div class="container">
+            <div class="slot"><img src="assets/brain-lila.svg" alt="" width="118" height="82"><p>Ons brein staat nooit stil.</p></div>
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
@@ -295,6 +297,55 @@ function initBel() {
     kijk();
 }
 
+/* Advertenties per kanaal: de telefoons schuiven door */
+function initKanalen() {
+    const el = document.querySelector('.toon');
+    if (!el) return;
+    const tel = [...el.querySelectorAll('.iph')], tabs = [...el.querySelectorAll('.toon-tabs button')], tekst = [...el.querySelectorAll('.toon-tekst p')];
+    const n = tel.length, balk = el.querySelector('.toon-tabs');
+    let nu = 0, zicht = false, vast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const toon = i => {
+        nu = (i + n) % n;
+        tel.forEach((t, k) => { t.classList.toggle('nu', k === nu); t.classList.toggle('voor', k === (nu - 1 + n) % n); t.classList.toggle('na', k === (nu + 1) % n); });
+        tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === nu));
+        tekst.forEach((t, k) => { t.hidden = k !== nu; });
+        const t = tabs[nu];
+        balk.scrollTo({ left: t.offsetLeft - (balk.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+    };
+    tabs.forEach((t, i) => t.addEventListener('click', () => { vast = true; toon(i); }));
+    tel.forEach((t, i) => t.addEventListener('click', () => { vast = true; toon(i); }));
+    let x0 = 0;
+    const vak = el.querySelector('.toon-vak');
+    vak.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { vast = true; toon(nu + (d < 0 ? 1 : -1)); } }, { passive: true });
+    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(vak);
+    setInterval(() => { if (zicht && !vast && !document.hidden && !el.matches(':hover')) toon(nu + 1); }, 3600);
+}
+
+/* Testen, kijken, bijsturen */
+function initProef() {
+    const el = document.getElementById('proef');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let f = 1, zicht = false;
+    el.dataset.fase = 1;
+    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(el);
+    setInterval(() => { if (zicht && !document.hidden) { f = f % 4 + 1; el.dataset.fase = f === 4 ? 3 : f; } }, 2600);
+}
+
+/* Kaartje bij het brein: steeds een ander kanaal */
+function initZweef() {
+    const logo = document.getElementById('zLogo'), naam = document.getElementById('zNaam');
+    if (!logo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const k = ['Instagram', 'TikTok', 'Google', 'Snapchat', 'LinkedIn', 'Reddit', 'Facebook', 'Pinterest'];
+    let i = 0;
+    setInterval(() => {
+        if (document.hidden || scrollY > innerHeight) return;
+        i = (i + 1) % k.length;
+        logo.src = 'assets/kanalen/' + k[i].toLowerCase() + '.svg';
+        naam.textContent = k[i];
+    }, 2600);
+}
+
 function initFaq() {
     document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
         const item = q.closest('.faq-item');
@@ -382,6 +433,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initWissel();
     initTijdlijn();
     initChat();
+    initKanalen();
+    initProef();
+    initZweef();
     initBel();
     initContactForm();
     initCookieBanner();

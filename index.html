@@ -77,7 +77,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=8">
+    <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body data-page="home">
 <!-- Google Tag Manager (noscript) -->
@@ -90,16 +90,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="hero">
     <div class="container">
         <div class="hero-content">
+            <span class="tag">Online marketing bureau uit Alkmaar</span>
             <h1>Jouw partner voor online succes.</h1>
             <p class="hero-text">Net als onze hersenen verandert de online marketing wereld continu. Bij Marketing Brainz begrijpen we dat constante aanpassing en groei de sleutels zijn om online succesvol te zijn.</p>
             <div class="hero-buttons">
                 <a href="contact.html" class="btn btn-p">Gesprek plannen <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
                 <a href="expertises.html" class="btn btn-s">Bekijk expertises</a>
             </div>
-            <p class="hero-proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span><b>5,0</b> uit 7 reviews op Google</span></p>
+            <div class="hero-wie">
+                <img src="assets/maurice-avatar.jpg" alt="" width="64" height="64">
+                <div><b>Hoi, ik ben Maurice.</b><span>Jouw vaste contactpersoon bij Marketing Brainz.</span><p class="hero-proof"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <span><b>5,0</b> uit 7 reviews op Google</span></p></div>
+            </div>
         </div>
         <div class="brain">
-            <canvas id="brainCanvas" role="img" aria-label="Het brein uit ons logo. De linkerhelft is een vloeiende lijn, de rechterhelft bestaat uit datapunten."></canvas>
+            <div class="zweef z1" aria-hidden="true"><img src="assets/kanalen/instagram.svg" alt="" width="44" height="44" id="zLogo"><span><b>Live op <span id="zNaam">Instagram</span></b><small>Waar jouw doelgroep zit</small></span></div>
+            <div class="zweef z2" aria-hidden="true"><i>✓</i><span><b>Bijgestuurd</b><small>Meer budget naar wat goed loopt</small></span></div>
+            <canvas id="brainCanvas" role="img" aria-label="Het brein uit ons logo. De linkerhelft bestaat uit datapunten, de rechterhelft is een vloeiende lijn."></canvas>
             <div class="brain-range"><input type="range" id="brainRange" min="0" max="100" value="50" aria-label="Verhouding tussen AI en mens"></div>
             <div class="brain-ends"><span>AI</span><span class="brain-say" id="brainSay" aria-live="polite">Het beste van beide.</span><span>Mens</span></div>
         </div>
@@ -163,10 +169,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- VERANDERING -->
 <section class="section change">
     <div class="container">
-        <h2 class="change-title fade-in"><span class="sr">Online marketing verandert. Wij veranderen mee.</span><span aria-hidden="true"><span class="wissel" id="wissel"><span>Online marketing</span></span> verandert.<br>Wij veranderen mee.</span></h2>
-        <div class="change-text fade-in">
-            <p>Wat vorig jaar goed werkte, kan over een paar maanden weer heel anders zijn. Er komt een nieuw platform bij, een algoritme verandert of je doelgroep zoekt ineens ergens anders. Wij vinden dat juist het leuke aan ons vak!</p>
-            <p>Net als onze hersenen blijven we leren. We testen wat goed aanslaat, kijken naar de resultaten en sturen bij. Dat doen we met het beste van beide: mensen die met je meedenken en slimme technologie die het herhaalwerk overneemt. <a class="textlink" href="ai-en-automatisering.html">Lees hoe dat werkt</a></p>
+        <div class="change-grid">
+            <div class="fade-in">
+                <h2 class="change-title"><span class="sr">Online marketing verandert. Wij veranderen mee.</span><span aria-hidden="true"><span class="wissel" id="wissel"><span>Online marketing</span></span> verandert.<br>Wij veranderen mee.</span></h2>
+                <p class="subtitle">Wat vorig jaar goed werkte, kan over een paar maanden weer heel anders zijn. Wij vinden dat juist het leuke aan ons vak!</p>
+                <p class="subtitle">Net als onze hersenen blijven we leren. We testen wat goed aanslaat, kijken naar de resultaten en sturen bij. Met mensen die met je meedenken en slimme technologie die het herhaalwerk overneemt.</p>
+                <a class="textlink" href="ai-en-automatisering.html">Lees hoe dat werkt</a>
+            </div>
+            <div class="proef fade-in fd1" id="proef" data-fase="3" role="img" aria-label="Voorbeeld: we testen drie advertenties, kijken welke goed aanslaat en geven die het meeste budget.">
+                <div class="proef-kop"><b>Zo sturen we bij</b><span>Voorbeeld</span></div>
+                <div class="fasen"><span>Testen</span><span>Kijken</span><span>Bijsturen</span></div>
+                <div class="proef-r r1"><i class="duim foto"></i><div><b>Video waarin jij iets vertelt</b><em></em></div></div>
+                <div class="proef-r r2"><i class="duim d-l"></i><div><b>Foto van je product</b><em></em></div></div>
+                <div class="proef-r r3"><i class="duim d-z"></i><div><b>Afbeelding met een aanbieding</b><em></em></div></div>
+                <div class="proef-z"><p>We zetten drie varianten naast elkaar.</p><p>Al snel zien we wat goed aanslaat.</p><p>Daar gaat het budget naartoe.</p></div>
+            </div>
         </div>
     </div>
 </section>
@@ -174,7 +191,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- HERKEN JE DIT -->
 <section class="section soft">
     <div class="container">
-        <div class="section-header fade-in">
+        <div class="section-header midden fade-in">
             <span class="tag">Herkenbaar?</span>
             <h2 class="title">Waar loop jij <span class="hl">nu tegenaan?</span></h2>
             <p class="subtitle">Deze vragen horen we regelmatig van ondernemers. Klik even aan wat je herkent, dan lees je hoe wij ermee aan de slag gaan.</p>
@@ -227,41 +244,67 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 </section>
 
+<!-- KANALEN -->
+<section class="section dark" id="kanalen">
+    <div class="container">
+        <div class="section-header midden fade-in">
+            <span class="tag">Van Meta tot Reddit</span>
+            <h2 class="title">Zichtbaar waar <span class="hl">jouw doelgroep zit.</span></h2>
+            <p class="subtitle">We hebben ervaring met adverteren op vrijwel elk social media kanaal. Kies een kanaal en kijk hoe een advertentie er daar uitziet, met onszelf als voorbeeld.</p>
+        </div>
+        <div class="toon fade-in">
+            <div class="toon-tabs" role="group" aria-label="Kies een kanaal">
+                <button type="button" data-k="instagram" aria-pressed="true"><img src="assets/kanalen/instagram.svg" alt="" width="28" height="28" loading="lazy">Instagram</button><button type="button" data-k="tiktok" aria-pressed="false"><img src="assets/kanalen/tiktok.svg" alt="" width="28" height="28" loading="lazy">TikTok</button><button type="button" data-k="facebook" aria-pressed="false"><img src="assets/kanalen/facebook.svg" alt="" width="28" height="28" loading="lazy">Facebook</button><button type="button" data-k="snapchat" aria-pressed="false"><img src="assets/kanalen/snapchat.svg" alt="" width="28" height="28" loading="lazy">Snapchat</button><button type="button" data-k="linkedin" aria-pressed="false"><img src="assets/kanalen/linkedin.svg" alt="" width="28" height="28" loading="lazy">LinkedIn</button><button type="button" data-k="reddit" aria-pressed="false"><img src="assets/kanalen/reddit.svg" alt="" width="28" height="28" loading="lazy">Reddit</button><button type="button" data-k="pinterest" aria-pressed="false"><img src="assets/kanalen/pinterest.svg" alt="" width="28" height="28" loading="lazy">Pinterest</button><button type="button" data-k="google" aria-pressed="false"><img src="assets/kanalen/google.svg" alt="" width="28" height="28" loading="lazy">Google</button>
+            </div>
+            <div class="toon-vak" aria-hidden="true">
+                <div class="iph nu" data-k="instagram"><div class="scr s-instagram"><div class="bar"><b class="ig-l">Instagram</b></div><div class="wie"><span class="mb-av"></span><div><b>marketingbrainz</b><small>Gesponsord</small></div></div><div class="po po-l"><b>Keertje brain&shy;stormen?</b><i></i></div><div class="cta-b"><span>Meer informatie</span><span>›</span></div><div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0112 7a4.6 4.6 0 018.5 2.3c0 6.3-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div><p><b>marketingbrainz</b> Loop jij vast met je marketing? Kom gerust even langs voor een bak koffie!</p></div></div>
+                <div class="iph na" data-k="tiktok"><div class="scr s-tiktok"><div class="vol foto"><div class="boven">Volgend&emsp;<b>Voor jou</b></div><div class="zij"><span class="mb-av"></span><div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S3.5 15.6 3.5 9.3A4.6 4.6 0 0112 7a4.6 4.6 0 018.5 2.3c0 6.3-8.5 11.2-8.5 11.2z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div><div class="onder"><span class="sub-t">Waarom we altijd meerdere video’s testen</span><b>marketingbrainz</b><p>Je weet pas wat goed aanslaat als je het hebt getest! Gesponsord</p><span class="knop-v">Meer informatie ›</span></div></div></div></div>
+                <div class="iph " data-k="facebook"><div class="scr s-facebook"><div class="bar"><b class="fb-l">facebook</b></div><div class="wie"><span class="mb-av"></span><div><b>Marketing Brainz</b><small>Gesponsord</small></div></div><p>Wat vorig jaar goed werkte, kan nu weer heel anders zijn. Wij houden het voor je in de gaten.</p><div class="po po-z"><i></i><b>Wij veranderen mee.</b></div><div class="link-b"><div><small>marketingbrainz.nl</small><b>Jouw partner voor online succes</b></div><span>Meer info</span></div><div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a1.8 1.8 0 011.8 2.1l-1.3 7.2A2 2 0 0117.500 20H7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div></div>
+                <div class="iph " data-k="snapchat"><div class="scr s-snapchat"><div class="vol snap"><div class="wie"><span class="mb-av"></span><div><b>Marketing Brainz</b><small>Advertentie</small></div></div><strong>Bak koffie?</strong><i></i><em>Dan brainstormen we samen.</em><span class="knop-v">Meer info</span></div></div></div>
+                <div class="iph " data-k="linkedin"><div class="scr s-linkedin"><div class="bar li-b"><img src="assets/kanalen/linkedin.svg" alt="" width="26" height="26" loading="lazy"><span>Zoeken</span></div><div class="wie"><span class="mb-av"></span><div><b>Marketing Brainz</b><small>Gepromoot</small></div></div><p>Samen groeien is toch veel leuker? We kijken graag even mee waar voor jouw bedrijf de kansen liggen.</p><div class="po foto"></div><div class="link-b"><div><b>Plan een vrijblijvend gesprek</b><small>marketingbrainz.nl</small></div><span>Aanmelden</span></div><div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.5 2.5V9H19a1.8 1.8 0 011.8 2.1l-1.3 7.2A2 2 0 0117.500 20H7"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div></div>
+                <div class="iph " data-k="reddit"><div class="scr s-reddit"><div class="bar"><img src="assets/kanalen/reddit.svg" alt="" width="26" height="26" loading="lazy"><b class="rd-l">reddit</b></div><div class="wie"><span class="mb-av"></span><div><b>u/marketingbrainz</b><small>Gesponsord</small></div></div><h4>Ondernemers, waar lopen jullie tegenaan met online marketing?</h4><p>Wij helpen er dagelijks bedrijven mee. Stel je vraag gerust, dan denken we met je mee.</p><div class="po po-l"><b>Stel je vraag!</b><i></i></div><div class="acts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4l7 8h-4v8H9v-8H5z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></div></div></div>
+                <div class="iph " data-k="pinterest"><div class="scr s-pinterest"><div class="bar pi-b"><b>Voor jou</b></div><div class="pins"><div><span style="height:118px;background:#d9d7e8"></span><div class="po po-z"><i></i><b>Een merk dat blijft hangen.</b></div><small>Gepromoot door <b>Marketing Brainz</b></small><span style="height:150px;background:#c9c7f2"></span></div><div><span style="height:180px;background:#e6e5ff"></span><span style="height:120px;background:#f5c542"></span><span style="height:190px;background:#0b0a10"></span></div></div></div></div>
+                <div class="iph voor" data-k="google"><div class="scr s-google"><div class="gg"><div class="gg-l"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></div><div class="gg-z">marketing bureau alkmaar</div><small class="gs">Gesponsord</small><div class="wie"><span class="mb-av"></span><div><b>Marketing Brainz</b><small>marketingbrainz.nl</small></div></div><h4>Marketing Brainz | Online marketing bureau Alkmaar</h4><p>Jouw partner voor online succes. Eén vast contactpersoon en korte lijntjes. Kom langs voor een bak koffie!</p><div class="gg-s"><span>Social Advertising</span><span>Google Advertising</span><span>Branding &amp; Design</span></div><div class="skel"><i></i><i></i><i></i></div><div class="skel"><i></i><i></i><i></i></div></div></div></div>
+            </div>
+            <div class="toon-tekst"><p data-k="instagram">Instagram draait om beeld. Met sterke foto’s, Stories en Reels laat je zien wat je te bieden hebt.</p><p data-k="tiktok" hidden>Op TikTok werkt content die spontaan en echt overkomt. En ja, dat mag ook jij met je telefoon zijn!</p><p data-k="facebook" hidden>Op Facebook bereik je een grote en brede doelgroep, in alle leeftijden.</p><p data-k="snapchat" hidden>Via Snapchat bereik je een jonge doelgroep met korte, verticale video’s.</p><p data-k="linkedin" hidden>Zijn bedrijven je doelgroep? Op LinkedIn bereiken we mensen op functie en branche.</p><p data-k="reddit" hidden>Op Reddit praten mensen over hun interesses. Zo bereik je wie echt met jouw onderwerp bezig is.</p><p data-k="pinterest" hidden>Op Pinterest zoeken mensen inspiratie. Mooi als je product er goed uitziet.</p><p data-k="google" hidden>Via Google word je gevonden op het moment dat iemand naar je zoekt.</p></div>
+        </div>
+    </div>
+</section>
+
 <!-- EXPERTISES -->
 <section class="section">
     <div class="container">
-        <div class="section-header fade-in">
+        <div class="section-header midden fade-in">
             <span class="tag">Onze expertises</span>
-            <h2 class="title">Zichtbaar waar <span class="hl">jouw doelgroep zit.</span></h2>
-            <p class="subtitle">We hebben ervaring met adverteren op vrijwel elk social media kanaal. Van Meta tot Reddit en van TikTok tot Snapchat, net waar jouw doelgroep zich bevindt. Ook voor Google, content en branding kun je bij ons terecht.</p>
-            <ul class="kanalen" aria-label="Kanalen waarop we adverteren"><li>Facebook</li><li>Instagram</li><li>TikTok</li><li>Snapchat</li><li>LinkedIn</li><li>Pinterest</li><li>Reddit</li></ul>
+            <h2 class="title">Dit kunnen we <span class="hl">voor je doen.</span></h2>
+            <p class="subtitle">Je advertenties, je content en je website versterken elkaar. Daarom doen we het allemaal zelf.</p>
         </div>
         <div class="exp-grid">
             <a href="social-advertising.html" class="card fade-in">
-                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 20V10M18 20V4M6 20v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="vis" aria-hidden="true"><div class="v-soc"><img src="assets/kanalen/facebook.svg" alt="" width="64" height="64" loading="lazy"><img src="assets/kanalen/tiktok.svg" alt="" width="64" height="64" loading="lazy"><img src="assets/kanalen/instagram.svg" alt="" width="64" height="64" loading="lazy"><img src="assets/kanalen/snapchat.svg" alt="" width="64" height="64" loading="lazy"><img src="assets/kanalen/linkedin.svg" alt="" width="64" height="64" loading="lazy"></div></div>
                 <h3>Social Advertising</h3>
-                <p>Meer verkopen via Instagram, leads via LinkedIn of bereik op TikTok? Wij zetten de campagnes op, testen de content en sturen bij op resultaat.</p>
+                <p>Meer verkopen, leads of bereik via social media. Wij zetten de campagnes op, testen de content en sturen bij op resultaat.</p>
                 <p class="kan">Van Meta en TikTok tot Snapchat en Reddit</p>
                 <span class="card-arrow">Meer info &rarr;</span>
             </a>
             <a href="google-advertising.html" class="card fade-in">
-                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="vis" aria-hidden="true"><div class="v-goo"><div class="zb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>wat jij aanbiedt</span></div><div class="zr"><b>Jouw bedrijf</b><i></i></div><div class="zr flets"><i></i><i></i></div></div></div>
                 <h3>Google Advertising</h3>
                 <p>Word gevonden op het moment dat iemand zoekt naar wat jij aanbiedt. We houden je zoekwoorden en budget goed in de gaten.</p>
                 <p class="kan">Search, Display en Shopping</p>
                 <span class="card-arrow">Meer info &rarr;</span>
             </a>
             <a href="social-media-beheer.html" class="card fade-in">
-                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M17 2H7a5 5 0 00-5 5v10a5 5 0 005 5h10a5 5 0 005-5V7a5 5 0 00-5-5z" stroke="currentColor" stroke-width="1.5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+                <div class="vis" aria-hidden="true"><div class="v-kal"><div class=vol-d><small>ma</small><img src="assets/kanalen/instagram.svg" alt="" width="30" height="30" loading="lazy"></div><div><small>di</small></div><div class=vol-d><small>wo</small><img src="assets/kanalen/tiktok.svg" alt="" width="30" height="30" loading="lazy"></div><div class=vol-d><small>do</small><img src="assets/kanalen/facebook.svg" alt="" width="30" height="30" loading="lazy"></div><div><small>vr</small></div><div class=vol-d><small>za</small><img src="assets/kanalen/instagram.svg" alt="" width="30" height="30" loading="lazy"></div><div><small>zo</small></div></div></div>
                 <h3>Social Media Beheer</h3>
                 <p>Wij verzorgen je content, de planning en de reacties. Jij weet wat er online komt en houdt tijd over voor je bedrijf.</p>
                 <p class="kan">Content, planning en community</p>
                 <span class="card-arrow">Meer info &rarr;</span>
             </a>
             <a href="branding-en-design.html" class="card fade-in">
-                <div class="card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div class="vis" aria-hidden="true"><div class="v-mrk"><span class="m1">Aa</span><span class="m2"></span><span class="m3"><i></i><i></i><i></i></span></div></div>
                 <h3>Branding &amp; Design</h3>
-                <p>Van een nieuw logo tot een complete website. We zorgen voor een uitstraling die bij je past en die je overal kunt doortrekken.</p>
+                <p>Van een nieuw logo tot een complete website. Een uitstraling die bij je past en die je overal kunt doortrekken.</p>
                 <p class="kan">Logo, huisstijl, website en content</p>
                 <span class="card-arrow">Meer info &rarr;</span>
             </a>
@@ -409,34 +452,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 </section>
 
-<!-- OVER ONS (kort) -->
-<section class="about">
-    <div class="container">
-        <div class="about-grid">
-            <div class="about-image fade-in">
-                <img src="assets/maurice-portret.jpg" alt="Maurice Blanken, oprichter van Marketing Brainz" width="890" height="1110" loading="lazy">
-            </div>
-            <div class="about-content fade-in fd1">
-                <span class="tag">Even voorstellen</span>
-                <h2 class="title">Samen groeien is toch <span class="hl">veel leuker?</span></h2>
-                <p class="subtitle">Met 10 jaar ervaring in online marketing heb ik inmiddels met tientallen klanten in verschillende sectoren gewerkt. Ik krijg er nog steeds veel energie van om ondernemers te zien groeien.</p>
-                <p class="subtitle">Ieder bedrijf is anders, dus ik wil eerst goed weten wat er bij jou speelt. Daarna maken we samen een plan en gaan we aan de slag. Loopt iets minder hard dan gehoopt? Dan hoor je dat ook gewoon van me en sturen we bij.</p>
-                <div class="about-signature">Maurice Blanken</div>
-                <div class="about-role">Oprichter Marketing Brainz</div>
-                <p><a href="over-ons.html" class="textlink">Lees ons verhaal</a></p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <!-- EEN VAST CONTACTPERSOON -->
-<section class="section soft" id="contactpersoon">
+<section class="section" id="contactpersoon">
     <div class="container">
         <div class="vast">
             <div class="fade-in">
                 <span class="tag">Korte lijntjes</span>
                 <h2 class="title">Eén vast contactpersoon. <span class="hl">Dat ben ik.</span></h2>
-                <p class="subtitle">Heb je een vraag, een idee of wil je even sparren? Dan bel of app je mij gewoon. Ik ken je bedrijf en weet wat er loopt, dus je hoeft nooit je hele verhaal opnieuw te doen.</p>
+                <p class="subtitle">Heb je een vraag, een idee of wil je even sparren? Dan bel of app je mij gewoon. Ik ken je bedrijf, dus je hoeft nooit je hele verhaal opnieuw te doen.</p>
                 <ul class="beloftes">
                     <li><b>Eén aanspreekpunt</b><span>Voor je campagnes, je content en je website.</span></li>
                     <li><b>Bel, mail of app</b><span>Net wat jij prettig vindt. Een groepsapp met je team kan natuurlijk ook.</span></li>
@@ -467,21 +490,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- CTA -->
-<section class="cta-section">
+<section class="cta-section cta-groot">
     <div class="container">
-        <div class="cta-box fade-in">
-            <h2 class="title">Keertje brainstormen?</h2>
-            <p class="subtitle">Ben benieuwd waar je mee bezig bent! Neem vrijblijvend contact op of kom even langs voor een bak koffie, dan kijken we samen waar de kansen liggen.</p>
-            <div class="cta-buttons">
-                <a href="contact.html" class="btn btn-p">Neem contact op <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-                <a href="tel:+31614203116" class="btn btn-s">Bel direct</a>
+        <div class="cta-grid">
+            <div class="cta-box fade-in">
+                <h2 class="title">Keertje brainstormen?</h2>
+                <p class="subtitle">Ben benieuwd waar je mee bezig bent! Kom even langs voor een bak koffie, dan kijken we samen waar voor jouw bedrijf de kansen liggen. Samen groeien is toch veel leuker?</p>
+                <div class="cta-buttons">
+                    <a href="contact.html" class="btn btn-p">Plan een bak koffie <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+                    <a href="tel:+31614203116" class="btn btn-s">Bel Maurice</a>
+                </div>
+                <p class="cta-naam"><b>Maurice Blanken</b>Oprichter Marketing Brainz. <a href="over-ons.html">Lees ons verhaal</a></p>
+            </div>
+            <div class="cta-foto fade-in fd1">
+                <img src="assets/maurice-portret.jpg" alt="Maurice Blanken, oprichter van Marketing Brainz" width="890" height="1110" loading="lazy">
+                <div class="zweef z3"><strong>10 jaar</strong><span><small>ervaring in</small><b>online marketing</b></span></div>
+                <div class="zweef z4"><i>☕</i><span><b>Laat 23 B, Alkmaar</b><small>De koffie staat klaar</small></span></div>
             </div>
         </div>
     </div>
 </section>
 
 <div id="footer-mount"></div>
-<script src="assets/js/main.js?v=8"></script>
-<script src="assets/js/brain.js?v=8"></script>
+<script src="assets/js/main.js?v=9"></script>
+<script src="assets/js/brain.js?v=9"></script>
 </body>
 </html>

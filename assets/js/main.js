@@ -77,7 +77,7 @@ function buildFooter() {
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
-                    <p>Jouw fullservice online marketing bureau in Alkmaar. Persoonlijk, data-gedreven en altijd een stap vooruit.</p>
+                    <p>Jouw fullservice online marketing bureau in Alkmaar. Bij vragen weet je ons te vinden!</p>
                 </div>
                 <div class="footer-col">
                     <h4>Expertises</h4>
@@ -165,9 +165,66 @@ function initCounters() {
     document.querySelectorAll('.stat-num[data-target]').forEach(el => cobs.observe(el));
 }
 
+/* Reviews: één voor één. De ring om de foto is de klok: loopt die vol, dan volgt de volgende. */
 function initReviews() {
-    const b = document.getElementById('reviewMore');
-    if (b) b.addEventListener('click', () => { document.querySelector('.review-grid').classList.add('alles'); b.parentElement.remove(); });
+    const el = document.getElementById('reviews');
+    if (!el) return;
+    const slides = [...el.querySelectorAll('.rv')], wie = [...el.querySelectorAll('.rv-wie button')];
+    const pauze = document.getElementById('rvPauze');
+    let nu = 0;
+    function toon(i) {
+        nu = (i + slides.length) % slides.length;
+        slides.forEach((s, n) => s.classList.toggle('aan', n === nu));
+        wie.forEach((b, n) => {
+            b.classList.toggle('aan', n === nu);
+            b.toggleAttribute('aria-current', n === nu);
+            b.style.setProperty('--sec', slides[n].dataset.sec + 's');
+        });
+        // De volgende foto alvast ophalen
+        slides[(nu + 1) % slides.length].querySelector('img').loading = 'eager';
+    }
+    function uit(stop) {
+        el.classList.toggle('uit', stop);
+        pauze.setAttribute('aria-label', stop ? 'Afspelen' : 'Pauzeren');
+    }
+    el.addEventListener('animationend', e => { if (e.animationName === 'vol') toon(nu + 1); });
+    wie.forEach((b, i) => b.addEventListener('click', () => toon(i)));
+    document.getElementById('rvVorige').addEventListener('click', () => toon(nu - 1));
+    document.getElementById('rvVolgende').addEventListener('click', () => toon(nu + 1));
+    pauze.addEventListener('click', () => uit(!el.classList.contains('uit')));
+    // Lange review op mobiel helemaal openklappen, en dan even niet doorlopen
+    el.querySelectorAll('.rv-meer').forEach(b => b.addEventListener('click', () => { b.closest('.rv').classList.add('heel'); b.remove(); uit(true); }));
+    // Vegen op mobiel
+    let x0 = null;
+    el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) toon(nu + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    // Alleen lopen als de reviews in beeld zijn
+    el.classList.add('stil');
+    new IntersectionObserver(e => el.classList.toggle('stil', !e[0].isIntersecting), { threshold: .3 }).observe(el);
+    toon(0);
+    uit(matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+/* "... verandert. Wij veranderen mee." */
+function initWissel() {
+    const el = document.getElementById('wissel');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const woorden = ['Online marketing', 'Google', 'Je klant', 'Het algoritme', 'Instagram', 'Je concurrent', 'De markt'];
+    let i = 0, zicht = false;
+    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }).observe(el);
+    setInterval(() => {
+        if (!zicht || document.hidden) return;
+        const oud = el.lastElementChild, nieuw = document.createElement('span');
+        nieuw.textContent = woorden[i = (i + 1) % woorden.length];
+        nieuw.className = 'in';
+        el.append(nieuw);
+        nieuw.getBoundingClientRect();
+        nieuw.className = ''; oud.className = 'weg';
+        setTimeout(() => oud.remove(), 650);
+    }, 2400);
 }
 
 function initFaq() {
@@ -254,6 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initFaq();
     initReviews();
+    initWissel();
     initContactForm();
     initCookieBanner();
 });

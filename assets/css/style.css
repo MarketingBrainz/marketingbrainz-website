@@ -170,6 +170,30 @@ a { color: inherit; }
 
 /* ── Alles verandert ── */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* ── AI: links wat technologie doet, rechts wat wij doen, het brein op de naad ── */
+.ai-kop { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(36px, 4.5vw, 60px); }
+.ai-kop .title, .ai-kop .subtitle { margin-bottom: 0; }
+.duo-rij { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); }
+.duo-rij > * { padding: clamp(24px, 2.6vw, 36px); border-top: 1px solid var(--line); margin: 0; }
+.duo-jij { padding-left: 0 !important; }
+.duo-jij h3 { font-family: var(--heading); font-weight: 600; font-size: clamp(1.4rem, 2.1vw, 1.8rem); line-height: 1.15; letter-spacing: -.015em; margin-bottom: 6px; }
+.duo-jij p { color: var(--mut); }
+.duo-ai { background: #0b0a10; color: #fff; }
+.duo-wij { background: #fff; color: #0b0a10; }
+.duo-rij > .duo-ai { border-color: rgba(255,255,255,.2); }
+.duo-rij > .duo-wij { border-color: #d9d7e8; }
+[data-pal=lila] .duo-ai { background: #1d1a2b; }
+.duo-top > * { border: 0; }
+.duo-top h3 { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--heading); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.15; }
+.duo-top .duo-ai { padding-right: 0; border-radius: 8px 0 0 0; }
+.duo-top .duo-wij { padding-left: 0; border-radius: 0 8px 0 0; }
+.duo-top img { height: clamp(120px, 14vw, 190px); width: auto; flex: none; }
+.duo-rij:last-child .duo-ai { border-radius: 0 0 0 8px; }
+.duo-rij:last-child .duo-wij { border-radius: 0 0 8px 0; }
+.ai-slot { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; margin-top: clamp(32px, 4vw, 52px); }
+.ai-slot p { font-family: var(--heading); font-size: clamp(1.25rem, 2.1vw, 1.65rem); line-height: 1.35; font-weight: 500; max-width: 34ch; text-wrap: balance; }
+.ai-slot .btn { flex: none; }
+
 .change-title { font-family: var(--heading); font-weight: 600; font-size: clamp(2.3rem, 4.9vw, 4.3rem); line-height: 1.06; letter-spacing: -.03em; margin-bottom: 30px; }
 
 .change-grid { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
@@ -272,6 +296,10 @@ a { color: inherit; }
 .halves .kop .cell { border: 0; padding-top: 40px; font-family: var(--heading); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; line-height: 1.15; }
 .halves .kop .cell:first-child { color: var(--lila); }
 .halves > div:last-child .cell { padding-bottom: 44px; }
+.halves .kop .cell { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 32px; }
+.halves .kop .cell:first-child { padding-right: 0; }
+.halves .kop .cell:last-child { padding-left: 0; }
+.halves .kop img { height: clamp(120px, 15vw, 200px); width: auto; flex: none; }
 .halves .cell h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 4px; }
 .halves .cell p { color: #b7b5c9; }
 .halves .cell:nth-child(even) p { color: #55526a; }
@@ -608,6 +636,20 @@ a.info-item:hover .ii-value { color: var(--link); }
     .halves .cell::before { content: 'Technologie'; display: block; font-weight: 600; color: var(--lila); margin-bottom: 6px; }
     .halves .cell:nth-child(even)::before { content: 'Mensenwerk'; color: #514dcb; }
     .ai-proof { grid-template-columns: 1fr; gap: 16px; }
+    .ai-kop { grid-template-columns: minmax(0,1fr); }
+    .duo-rij { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .duo-rij > .duo-jij { grid-column: 1 / -1; border: 0; padding: 34px 0 16px; }
+    .duo-top .duo-jij { display: none; }
+    .duo-rij > .duo-ai, .duo-rij > .duo-wij { padding: 18px 16px; border: 0; }
+    .duo-rij .duo-ai { border-radius: 8px 0 0 8px !important; }
+    .duo-rij .duo-wij { border-radius: 0 8px 8px 0 !important; }
+    .duo-rij > p { font-size: 1rem; line-height: 1.5; }
+    .duo-top h3 { flex-direction: column; align-items: flex-end; gap: 14px; }
+    .duo-top h3.duo-wij { flex-direction: column-reverse; align-items: flex-start; }
+    .duo-rij.duo-top > .duo-ai { padding-right: 0; }
+    .duo-rij.duo-top > .duo-wij { padding-left: 0; }
+    .duo-top span { padding: 0 16px; }
+    .ai-slot { flex-direction: column; align-items: flex-start; }
     .marquee li { width: 88px; height: 88px; border-radius: 13px; }
     .hero-buttons .btn, .cta-buttons .btn { width: 100%; }
     .page-hero::after, .cta-section::after { width: 90%; right: -30%; }

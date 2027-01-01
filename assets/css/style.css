@@ -252,14 +252,14 @@ a { color: inherit; }
 .onder { left: 14px; right: 14px; bottom: 20px; } .onder p { padding: 0; margin: 4px 0 12px; }
 .sub-t { display: table; margin-bottom: 16px; max-width: 86%; background: #fff; color: var(--ink); font: 600 1.25rem/1.2 var(--heading); padding: 8px 12px 10px; border-radius: 10px; }
 .knop-v { display: block; text-align: center; background: var(--lila); color: var(--ink); font-weight: 600; padding: 11px; border-radius: 10px; }
-.po img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.po img, .po video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .story { background: var(--ink); } .story::after { content: ''; position: absolute; inset: 78% 0 0; background: linear-gradient(transparent, #0b0a10e6 55%); } .story > img, .story > video { inset: 34px 0 auto; width: 100%; height: auto; z-index: 0; }
-.story .wie { top: 34px; left: 0; } .scr .story small { color: #fff; } .story .wie, .story .boven { text-shadow: 0 1px 6px #0008; }
+.iph .story .onder p { color: #fff !important; } .story .wie { top: 34px; left: 0; } .scr .story small { color: #fff; } .story .wie, .story .boven { text-shadow: 0 1px 6px #0008; }
 .story > .knop-v, .story .onder { z-index: 2; } .story > .knop-v { left: 40px; right: 40px; bottom: 30px; border-radius: 99px; background: #fff; }
 .poster > img { top: 96px; } .poster { background: #04141a; }
 .po.laag { aspect-ratio: 680/499; }
 .s-tiktok .zij { bottom: 250px; } .s-tiktok .story::after { inset: 70% 0 0; background: linear-gradient(transparent, #0b0a10 38%); }
-.pi-b { justify-content: center; } .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 10px; } .pins > div { display: grid; gap: 9px; align-content: start; } .pins span { display: block; border-radius: 12px; } .pins img { border-radius: 12px; } .pins .po { border-radius: 16px; aspect-ratio: .68; } .pins .po b { font-size: 1.3rem; left: 12px; right: 8px; bottom: 14px; }
+.pi-b { justify-content: center; } .pins { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; padding: 10px; } .pins > div { display: grid; gap: 9px; align-content: start; } .pins span { display: block; border-radius: 12px; } .pins img, .pins video { display: block; width: 100%; height: auto; border-radius: 12px; } .pins .po { border-radius: 16px; aspect-ratio: .68; } .pins .po b { font-size: 1.3rem; left: 12px; right: 8px; bottom: 14px; }
 .s-reddit .po { margin: 10px 14px 0; border-radius: 16px; aspect-ratio: 1.15; } .s-reddit .hoog { aspect-ratio: 3/4; }
 .gg { padding: 14px 0; } .gg-l { text-align: center; font: 600 2rem/1.2 var(--heading); } .gg-l i { font-style: normal; color: #4285f4; } .gg-l :nth-child(2), .gg-l :nth-child(6) { color: #ea4335; } .gg-l :nth-child(3) { color: #f2a600; } .gg-l :nth-child(5) { color: #34a853; }
 .gg-z { margin: 10px 14px 18px; padding: 11px 18px; border-radius: 99px; box-shadow: 0 1px 7px rgba(20,16,60,.26); } .gg .gs { padding: 0 14px; font-weight: 600; color: #14131a; } .gg h4 { color: #1a0dab; font-size: 1.18rem; margin-top: 2px; }

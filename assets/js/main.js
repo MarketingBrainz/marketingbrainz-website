@@ -318,7 +318,7 @@ function initKanalen() {
     let sinds = Date.now();
     setInterval(() => {
         if (!zicht || vast || document.hidden || el.matches(':hover')) { sinds = Date.now(); return; }
-        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 9000 : 4500)) { sinds = Date.now(); toon(nu + 1); }
+        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 12000 : 4500)) { sinds = Date.now(); toon(nu + 1); }
     }, 300);
 }
 

@@ -4,6 +4,9 @@
    Hier wijzig je contactgegevens, menu en social links op één plek.
    ============================================================ */
 
+/* Animaties pas aanzetten als JavaScript werkt */
+document.documentElement.classList.add('js');
+
 /* ----- 1. SITE-CONFIGURATIE (pas hier je gegevens aan) ----- */
 const SITE = {
     phone: '+31 (0)6 14203116',
@@ -32,13 +35,14 @@ const EXPERTISES = [
     { name: 'Social Advertising', url: 'social-advertising.html' },
     { name: 'Google Advertising', url: 'google-advertising.html' },
     { name: 'Social Media Beheer', url: 'social-media-beheer.html' },
-    { name: 'Branding & Design', url: 'branding-en-design.html' }
+    { name: 'Branding & Design', url: 'branding-en-design.html' },
+    { name: 'AI & Automatisering', url: 'ai-en-automatisering.html' }
 ];
 
 /* ----- 2. NAVIGATIE OPBOUWEN ----- */
 function buildNav(active) {
     const sub = EXPERTISES.map(e => `<li><a href="${e.url}">${e.name}</a></li>`).join('');
-    const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active);
+    const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active && !e.url.startsWith('ai-'));
     return `
     <nav class="nav" id="nav">
         <div class="container">
@@ -54,6 +58,7 @@ function buildNav(active) {
                         ${sub}
                     </ul>
                 </li>
+                <li><a href="ai-en-automatisering.html" class="toplink ${active==='ai-en-automatisering.html'?'active':''}">Onze AI-aanpak</a></li>
                 <li><a href="contact.html" class="toplink ${active==='contact'?'active':''}">Contact</a></li>
                 <li><a href="contact.html" class="nav-cta">Keertje brainstormen?</a></li>
             </ul>
@@ -73,7 +78,7 @@ function buildFooter() {
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="logo.png" alt="Marketing Brainz">
-                    <p>Jouw fullservice online marketing bureau in Alkmaar. Persoonlijk, data-gedreven en altijd een stap vooruit.</p>
+                    <p>Jouw fullservice online marketing bureau in Alkmaar. Creatieve mensen, slimme technologie en korte lijntjes.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Expertises</h4>
@@ -130,6 +135,7 @@ function initChrome() {
         mt.addEventListener('click', () => {
             const open = nl.classList.toggle('open');
             mt.classList.toggle('active', open);
+            mt.setAttribute('aria-expanded', open);
             document.body.style.overflow = open ? 'hidden' : '';
         });
         nl.querySelectorAll('a:not(.has-dropdown > a)').forEach(a => a.addEventListener('click', () => {
@@ -188,79 +194,6 @@ function initContactForm() {
     });
 }
 
-/* ----- 5. BREIN NEURAAL NETWERK (homepage) ----- */
-function initBrain() {
-    const canvas = document.getElementById('brainCanvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    let w, h, nodes = [], connections = [];
-
-    function resize() {
-        const rect = canvas.parentElement.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        w = rect.width; h = rect.height;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    function createNodes() {
-        nodes = []; connections = [];
-        const cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.38, count = 60;
-        for (let i = 0; i < count; i++) {
-            const angle = Math.random() * Math.PI * 2;
-            const dist = Math.random() * 0.85 + 0.15;
-            const lobe = Math.random() > 0.5 ? -1 : 1;
-            const brainX = Math.cos(angle) * r * dist * (0.7 + 0.3 * Math.abs(Math.sin(angle)));
-            const brainY = Math.sin(angle) * r * dist * 0.85 - r * 0.08;
-            const x = cx + brainX + lobe * r * 0.08, y = cy + brainY;
-            const dx = (x - cx) / (r * 1.1), dy = (y - cy) / (r * 0.95);
-            if (dx * dx + dy * dy > 1) continue;
-            nodes.push({ x, y, baseX: x, baseY: y, radius: Math.random() * 2 + 1.5,
-                pulseOffset: Math.random() * Math.PI * 2, pulseSpeed: 0.5 + Math.random() * 1.5 });
-        }
-        for (let i = 0; i < nodes.length; i++)
-            for (let j = i + 1; j < nodes.length; j++) {
-                const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < r * 0.45) connections.push({ a: i, b: j,
-                    pulseOffset: Math.random() * Math.PI * 2, pulseSpeed: 0.3 + Math.random() * 0.7 });
-            }
-    }
-    let time = 0;
-    function draw() {
-        ctx.clearRect(0, 0, w, h); time += 0.016;
-        nodes.forEach(n => {
-            n.x = n.baseX + Math.sin(time * n.pulseSpeed + n.pulseOffset) * 3;
-            n.y = n.baseY + Math.cos(time * n.pulseSpeed * 0.7 + n.pulseOffset) * 3;
-        });
-        connections.forEach(c => {
-            const a = nodes[c.a], b = nodes[c.b];
-            const pulse = Math.sin(time * c.pulseSpeed + c.pulseOffset);
-            const alpha = 0.04 + pulse * 0.06;
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(139, 130, 214, ${Math.max(0, alpha)})`;
-            ctx.lineWidth = 0.8; ctx.stroke();
-            if (pulse > 0.5) {
-                const t = (Math.sin(time * 2 + c.pulseOffset) + 1) / 2;
-                ctx.beginPath();
-                ctx.arc(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t, 1.5, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(168, 158, 235, ${pulse * 0.6})`; ctx.fill();
-            }
-        });
-        nodes.forEach(n => {
-            const pulse = Math.sin(time * n.pulseSpeed + n.pulseOffset);
-            const alpha = 0.25 + pulse * 0.25, rad = n.radius + pulse * 0.5;
-            ctx.beginPath(); ctx.arc(n.x, n.y, rad * 3, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(139, 130, 214, ${alpha * 0.1})`; ctx.fill();
-            ctx.beginPath(); ctx.arc(n.x, n.y, rad, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(139, 130, 214, ${alpha})`; ctx.fill();
-        });
-        requestAnimationFrame(draw);
-    }
-    resize(); createNodes(); draw();
-    window.addEventListener('resize', () => { resize(); createNodes(); });
-}
-
 /* ----- 5b. COOKIEBANNER (Google Consent Mode v2) ----- */
 const CONSENT_KEY = 'mb_cookie_consent';
 
@@ -317,6 +250,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initCounters();
     initFaq();
     initContactForm();
-    initBrain();
     initCookieBanner();
 });

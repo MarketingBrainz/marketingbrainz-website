@@ -139,7 +139,6 @@ a { color: inherit; }
 /* ── Klantlogo's ── */
 .klanten-kop.container { display: block; min-height: 0; text-align: center; padding-block: 8px 22px; }
 .klanten-kop h2 { font-family: var(--heading); font-weight: 600; font-size: clamp(1.4rem, 2.1vw, 1.75rem); line-height: 1.2; }
-.klanten-kop p { color: var(--mut); margin-top: 4px; }
 .marquee { padding: 10px 0 48px; overflow: hidden; }
 .marquee ul { display: flex; gap: 14px; width: max-content; list-style: none; animation: glijden 70s linear infinite; }
 .marquee:hover ul, .marquee:focus-within ul { animation-play-state: paused; }

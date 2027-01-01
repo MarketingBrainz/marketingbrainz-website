@@ -397,6 +397,15 @@ a.card:hover { border-color: var(--ico); }
 .step p { color: var(--mut); }
 
 /* ── Eén vast contactpersoon ── */
+/* Waarom Marketing Brainz: zes redenen in een vlak */
+.waarom-kop { margin-inline: auto; text-align: center; } .waarom-kop .subtitle { margin-inline: auto; }
+.redenen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.redenen li { background: var(--soft); padding: clamp(28px, 3vw, 42px); }
+.redenen svg { color: var(--ico); display: block; margin-bottom: 22px; }
+.redenen h3 { font-family: var(--heading); font-weight: 600; line-height: 1.2; font-size: 1.4rem; margin-bottom: 8px; } .redenen p { color: var(--mut); line-height: 1.6; text-wrap: pretty; }
+@media (max-width: 960px) { .redenen { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) { .redenen { grid-template-columns: minmax(0,1fr); } .redenen li { padding: 24px 22px; } .redenen svg { margin-bottom: 14px; } }
+
 .vast { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .beloftes { list-style: none; margin: 34px 0; border-top: 1px solid var(--line); }
 .beloftes li { display: grid; grid-template-columns: minmax(0,11.5em) minmax(0,1fr); gap: 4px 24px; padding: 17px 0; border-bottom: 1px solid var(--line); }

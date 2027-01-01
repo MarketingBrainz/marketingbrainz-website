@@ -227,6 +227,74 @@ function initWissel() {
     }, 2400);
 }
 
+/* Werkwijze: de lijn loopt mee met het scrollen */
+function initTijdlijn() { document.querySelectorAll('.tijdlijn').forEach(startTijdlijn); }
+function startTijdlijn(el) {
+    const st = [...el.querySelectorAll('.stap')], balk = [...el.querySelectorAll('.tl-stand i')];
+    const nr = el.querySelector('.tl-nr'), wat = el.querySelector('.tl-wat');
+    let wacht = false;
+    const teken = () => {
+        wacht = false;
+        if (!el.offsetHeight) return;
+        const lijn = innerHeight * .6;
+        let nu = 0;
+        st.forEach((s, i) => {
+            const r = s.getBoundingClientRect(), v = Math.max(0, Math.min(1, (lijn - r.top) / r.height));
+            s.style.setProperty('--v', v);
+            s.classList.toggle('nog', i > 0 && v === 0);
+            balk[i].style.setProperty('--v', v);
+            if (v > 0) nu = i;
+        });
+        nr.textContent = nu + 1;
+        wat.textContent = st[nu].querySelector('.stap-wat').textContent;
+    };
+    const vraag = () => { if (!wacht) { wacht = true; requestAnimationFrame(teken); } };
+    addEventListener('scroll', vraag, { passive: true });
+    addEventListener('resize', vraag);
+    teken();
+}
+
+/* Voorbeeldgesprek: de berichten komen één voor één binnen, daarna blijft het staan */
+function initChat() {
+    const el = document.getElementById('chat');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bak = document.getElementById('msgs'), stand = document.getElementById('chatStand'), rust = stand.textContent;
+    const rij = [...bak.querySelectorAll('.msg, .dag')];
+    const wacht = ms => new Promise(r => setTimeout(r, ms));
+    const omlaag = () => bak.scrollTo({ top: bak.scrollHeight, behavior: 'smooth' });
+    el.classList.add('loopt');
+    rij.slice(2).forEach(m => m.classList.add('wacht'));
+    const io = new IntersectionObserver(async e => {
+        if (!e[0].isIntersecting) return;
+        io.disconnect();
+        for (const m of rij.slice(2)) {
+            const maurice = m.matches('.msg:not(.mij)');
+            await wacht(maurice ? 700 : m.matches('.mij') ? 2000 : 1400);
+            if (maurice) {
+                el.classList.add('bezig'); stand.textContent = 'is aan het typen...'; omlaag();
+                await wacht(1500);
+                el.classList.remove('bezig'); stand.textContent = rust;
+            }
+            m.classList.remove('wacht');
+            omlaag();
+        }
+    }, { threshold: .5 });
+    io.observe(el);
+}
+
+/* Bel-knop met foto, verschijnt zodra je even aan het lezen bent */
+function initBel() {
+    if (['contact', 'privacy'].includes(document.body.dataset.page)) return;
+    const a = document.createElement('a');
+    a.className = 'bel';
+    a.href = 'tel:' + SITE.phoneRaw;
+    a.innerHTML = '<img src="assets/maurice-avatar.jpg" alt="" width="48" height="48"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg><span><b>Even sparren?</b><span>Bel Maurice</span></span>';
+    document.body.append(a);
+    const kijk = () => a.classList.toggle('in', scrollY > 700 && innerHeight + scrollY < document.documentElement.scrollHeight - 500);
+    addEventListener('scroll', kijk, { passive: true });
+    kijk();
+}
+
 function initFaq() {
     document.querySelectorAll('.faq-q').forEach(q => q.addEventListener('click', () => {
         const item = q.closest('.faq-item');
@@ -312,6 +380,9 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaq();
     initReviews();
     initWissel();
+    initTijdlijn();
+    initChat();
+    initBel();
     initContactForm();
     initCookieBanner();
 });

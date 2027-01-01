@@ -75,7 +75,6 @@ function buildFooter() {
     return `
     <footer class="footer">
         <div class="container">
-            <div class="slot"><img src="assets/brain-lila.svg" alt="" width="118" height="82"><p>Ons brein staat nooit stil.</p></div>
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
@@ -248,7 +247,7 @@ function startTijdlijn(el) {
             if (v > 0) nu = i;
         });
         nr.textContent = nu + 1;
-        wat.textContent = st[nu].querySelector('.stap-wat').textContent;
+        wat.textContent = st[nu].dataset.wat;
     };
     const vraag = () => { if (!wacht) { wacht = true; requestAnimationFrame(teken); } };
     addEventListener('scroll', vraag, { passive: true });
@@ -320,30 +319,6 @@ function initKanalen() {
     vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { vast = true; toon(nu + (d < 0 ? 1 : -1)); } }, { passive: true });
     new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(vak);
     setInterval(() => { if (zicht && !vast && !document.hidden && !el.matches(':hover')) toon(nu + 1); }, 3600);
-}
-
-/* Testen, kijken, bijsturen */
-function initProef() {
-    const el = document.getElementById('proef');
-    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let f = 1, zicht = false;
-    el.dataset.fase = 1;
-    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(el);
-    setInterval(() => { if (zicht && !document.hidden) { f = f % 4 + 1; el.dataset.fase = f === 4 ? 3 : f; } }, 2600);
-}
-
-/* Kaartje bij het brein: steeds een ander kanaal */
-function initZweef() {
-    const logo = document.getElementById('zLogo'), naam = document.getElementById('zNaam');
-    if (!logo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const k = ['Instagram', 'TikTok', 'Google', 'Snapchat', 'LinkedIn', 'Reddit', 'Facebook', 'Pinterest'];
-    let i = 0;
-    setInterval(() => {
-        if (document.hidden || scrollY > innerHeight) return;
-        i = (i + 1) % k.length;
-        logo.src = 'assets/kanalen/' + k[i].toLowerCase() + '.svg';
-        naam.textContent = k[i];
-    }, 2600);
 }
 
 function initFaq() {
@@ -434,8 +409,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initTijdlijn();
     initChat();
     initKanalen();
-    initProef();
-    initZweef();
     initBel();
     initContactForm();
     initCookieBanner();

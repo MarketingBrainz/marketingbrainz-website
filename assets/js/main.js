@@ -78,7 +78,7 @@ function buildFooter() {
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
-                    <p>Jouw fullservice online marketing bureau in Alkmaar. Bij vragen weet je ons te vinden!</p>
+                    <p>Jouw fullservice online marketing bureau in Alkmaar.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Expertises</h4>
@@ -211,6 +211,25 @@ function initReviews() {
 
 /* "... verandert. Wij veranderen mee." */
 
+/* Online marketing verandert: elke keer een ander kanaal */
+function initWissel() {
+    const el = document.getElementById('wissel');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const woorden = ['Online marketing', 'Instagram', 'Facebook', 'TikTok', 'Snapchat', 'Reddit', 'Google'];
+    let i = 0, zicht = false;
+    new IntersectionObserver(e => { zicht = e[0].isIntersecting; }).observe(el);
+    setInterval(() => {
+        if (!zicht || document.hidden) return;
+        const oud = el.lastElementChild, nieuw = document.createElement('span');
+        nieuw.textContent = woorden[i = (i + 1) % woorden.length];
+        nieuw.className = 'in';
+        el.append(nieuw);
+        nieuw.getBoundingClientRect();
+        nieuw.className = ''; oud.className = 'weg';
+        setTimeout(() => oud.remove(), 650);
+    }, 2200);
+}
+
 /* Werkwijze: de lijn loopt mee met het scrollen */
 function initTijdlijn() { document.querySelectorAll('.tijdlijn').forEach(startTijdlijn); }
 function startTijdlijn(el) {
@@ -296,30 +315,32 @@ function initVideo() {
 function initKanalen() {
     const el = document.querySelector('.toon');
     if (!el) return;
-    const tel = [...el.querySelectorAll('.iph')], tabs = [...el.querySelectorAll('.toon-tabs button')], tekst = [...el.querySelectorAll('.toon-tekst p')];
+    const tel = [...el.querySelectorAll('.iph')], tabs = [...el.querySelectorAll('.toon-tabs button')];
     const n = tel.length, balk = el.querySelector('.toon-tabs');
-    let nu = 0, zicht = false, vast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let nu = 0, zicht = false, sinds = Date.now();
+    const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toon = i => {
-        nu = (i + n) % n;
+        nu = (i + n) % n; sinds = Date.now();
         tel.forEach((t, k) => { t.classList.toggle('nu', k === nu); t.classList.toggle('voor', k === (nu - 1 + n) % n); t.classList.toggle('na', k === (nu + 1) % n); });
-        tabs.forEach((t, k) => t.setAttribute('aria-pressed', k === nu));
-        tekst.forEach((t, k) => { t.hidden = k !== nu; });
-        const t = tabs[nu];
+        tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === tel[nu].dataset.k));
+        const t = tabs.find(t => t.dataset.k === tel[nu].dataset.k);
         balk.scrollTo({ left: t.offsetLeft - (balk.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
     };
-    tabs.forEach((t, i) => t.addEventListener('click', () => { vast = true; toon(i); }));
-    tel.forEach((t, i) => t.addEventListener('click', () => { vast = true; toon(i); }));
+    /* Een kanaal kiezen: naar de eerstvolgende advertentie van dat kanaal */
+    tabs.forEach(t => t.addEventListener('click', () => {
+        for (let s = 1; s <= n; s++) if (tel[(nu + s) % n].dataset.k === t.dataset.k) return toon(nu + s);
+    }));
+    tel.forEach((t, i) => t.addEventListener('click', () => { if (i !== nu) toon(i); }));
     let x0 = 0;
     const vak = el.querySelector('.toon-vak');
     vak.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-    vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { vast = true; toon(nu + (d < 0 ? 1 : -1)); } }, { passive: true });
+    vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) toon(nu + (d < 0 ? 1 : -1)); }, { passive: true });
     new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(vak);
-    /* Een video krijgt de tijd om uit te spelen, een foto blijft 4,5 seconden staan */
-    let sinds = Date.now();
+    /* De advertenties blijven doorlopen: een video staat 7 seconden in beeld, een foto 4 */
     setInterval(() => {
-        if (!zicht || vast || document.hidden || el.matches(':hover')) { sinds = Date.now(); return; }
-        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 12000 : 4500)) { sinds = Date.now(); toon(nu + 1); }
-    }, 300);
+        if (!zicht || stil || document.hidden) { sinds = Date.now(); return; }
+        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 7000 : 4000)) toon(nu + 1);
+    }, 250);
 }
 
 function initFaq() {
@@ -408,6 +429,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initReviews();
     initTijdlijn();
     initChat();
+    initWissel();
     initKanalen();
     initVideo();
     initBel();

@@ -46,7 +46,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/css/style.css?v=24">
+    <link rel="stylesheet" href="assets/css/style.css?v=25">
 </head>
 <body data-page="contact">
 <!-- Google Tag Manager (noscript) -->
@@ -60,7 +60,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="breadcrumb fade-in"><a href="index.html">Home</a> / <span>Contact</span></div>
         <div class="label fade-in">Contact</div>
         <h1 class="fade-in fd1">Even brainstormen?</h1>
-        <p class="subtitle fade-in fd2">Ben benieuwd waar je mee bezig bent! Bel, mail of kom even langs in Alkmaar voor een bak koffie, dan kijken we samen waar de kansen liggen.</p>
+        <p class="subtitle fade-in fd2">Ik ben benieuwd waar je mee bezig bent! Bel, mail of kom even langs in Alkmaar voor een bak koffie, dan kijken we samen waar de kansen liggen.</p>
     </div>
 </section>
 
@@ -70,6 +70,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <!-- FORMULIER -->
             <div class="form-card fade-in">
                 <div class="form-success">Bedankt voor je bericht! We nemen binnen 24 uur contact met je op. 🎉</div>
+                <!-- Formulier van de chat: Netlify leest de velden hieruit, main.js verstuurt ze -->
+                <form name="chat" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+                    <input name="bot-field"><input name="onderwerp"><textarea name="bericht"></textarea><input name="naam"><input name="contact"><input name="pagina">
+                </form>
                 <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
                     <input type="hidden" name="form-name" value="contact">
                     <p hidden><label>Laat dit veld leeg: <input name="bot-field"></label></p>
@@ -126,6 +130,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 
 <div id="footer-mount"></div>
-<script src="assets/js/main.js?v=24"></script>
+<script src="assets/js/main.js?v=25"></script>
 </body>
 </html>

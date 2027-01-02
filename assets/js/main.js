@@ -180,6 +180,9 @@ function initReviews() {
             b.toggleAttribute('aria-current', n === nu);
             b.style.setProperty('--sec', slides[n].dataset.sec + 's');
         });
+        // Op mobiel schuift de rij met klanten mee
+        const rij = wie[nu].parentElement;
+        if (rij.scrollWidth > rij.clientWidth) rij.scrollTo({ left: wie[nu].offsetLeft - rij.clientWidth / 2 + 46, behavior: 'smooth' });
         // De volgende foto alvast ophalen
         slides[(nu + 1) % slides.length].querySelector('img').loading = 'eager';
     }
@@ -285,17 +288,127 @@ function initChat() {
     io.observe(el);
 }
 
-/* Bel-knop met foto, verschijnt zodra je even aan het lezen bent */
-function initBel() {
-    if (['contact', 'privacy'].includes(document.body.dataset.page)) return;
-    const a = document.createElement('a');
-    a.className = 'bel';
-    a.href = 'tel:' + SITE.phoneRaw;
-    a.innerHTML = '<img src="assets/maurice-hoofd.jpg" alt="" width="48" height="48"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.4 11.4 0 00.57 3.6 1 1 0 01-.25 1z"/></svg><span><b>Even sparren?</b><span>Bel Maurice</span></span>';
-    document.body.append(a);
-    const kijk = () => a.classList.toggle('in', scrollY > 700 && innerHeight + scrollY < document.documentElement.scrollHeight - 500);
-    addEventListener('scroll', kijk, { passive: true });
-    kijk();
+/* Chat: een kort gesprek in drie stappen. Het bericht komt via Netlify Forms (formulier "chat" in contact.html) bij Maurice binnen. */
+function initPraat() {
+    if (document.body.dataset.page === 'privacy') return;
+    const x = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    const el = document.createElement('div');
+    el.className = 'praat';
+    el.innerHTML = `
+        <div class="pr-tip"><button type="button" class="pr-tip-open"><b>Maurice van Marketing Brainz</b>Heb je een vraag over je marketing? Ik denk graag met je mee.</button><button type="button" class="pr-weg" aria-label="Melding sluiten">${x}</button></div>
+        <section class="pr-venster" role="dialog" aria-labelledby="prNaam" hidden>
+            <header><img src="assets/maurice-hoofd.jpg" alt="" width="52" height="52"><p><b id="prNaam">Maurice</b>Ma t/m vr van 9.00 tot 17.00 uur</p><button type="button" class="pr-dicht" aria-label="Chat sluiten">${x}</button></header>
+            <div class="pr-gesprek" aria-live="polite"></div>
+            <form novalidate></form>
+            <footer><span>Liever direct contact?</span><a href="https://wa.me/${SITE.phoneRaw.replace('+', '')}" target="_blank" rel="noopener">WhatsApp</a><a href="tel:${SITE.phoneRaw}">Bellen</a><a href="mailto:${SITE.email}">E-mail</a></footer>
+        </section>
+        <button type="button" class="pr-knop" aria-expanded="false" aria-label="Chat met Maurice"><img src="assets/maurice-hoofd.jpg" alt="" width="60" height="60"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.5-9 7.9 0 2.3 1.1 4.3 2.9 5.8L5 21l4.3-1.9c.9.2 1.8.3 2.7.3 5 0 9-3.5 9-8s-4-7.9-9-7.9z"/></svg></i></button>`;
+    document.body.append(el);
+    const q = s => el.querySelector(s), venster = q('.pr-venster'), gesprek = q('.pr-gesprek'), form = q('form'), knop = q('.pr-knop');
+    const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const data = {};
+    let gestart = false, terug = knop;
+
+    const zeg = (tekst, wie) => {
+        const p = document.createElement('p');
+        p.className = wie || 'pr-wij';
+        p.textContent = tekst;
+        gesprek.append(p);
+        gesprek.scrollTop = gesprek.scrollHeight;
+    };
+    const antwoord = (tekst, daarna) => {
+        const t = document.createElement('p');
+        t.className = 'pr-wij pr-typt';
+        t.innerHTML = '<i></i><i></i><i></i>';
+        gesprek.append(t);
+        gesprek.scrollTop = gesprek.scrollHeight;
+        setTimeout(() => { t.remove(); zeg(tekst); daarna && daarna(); gesprek.scrollTop = gesprek.scrollHeight; }, stil ? 0 : 750);
+    };
+    const invoer = (html, klaar) => {
+        form.innerHTML = html;
+        form.onsubmit = e => {
+            e.preventDefault();
+            const fout = [...form.querySelectorAll('[required]')].find(v => !v.value.trim() || !v.checkValidity());
+            if (fout) { form.querySelector('.pr-fout').textContent = fout.dataset.fout; fout.focus(); return; }
+            klaar();
+        };
+        gesprek.scrollTop = gesprek.scrollHeight;
+        const eerste = form.querySelector('input, textarea');
+        if (eerste && !venster.hidden) eerste.focus({ preventScroll: true });
+    };
+
+    function start() {
+        gestart = true;
+        zeg('Hi! Leuk dat je er bent. Waar kan ik je mee helpen?');
+        const keuze = document.createElement('div');
+        keuze.className = 'pr-keuze';
+        ['Ik wil meer klanten of verkopen', 'Ik zoek hulp met social media', 'Ik wil een nieuwe website of huisstijl', 'Ik heb een andere vraag'].forEach(t => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = t;
+            b.onclick = () => {
+                data.onderwerp = t;
+                keuze.remove();
+                zeg(t, 'pr-jij');
+                antwoord(t.includes('andere') ? 'Stel je vraag gerust, dan kijk ik even met je mee.' : 'Mooi, daar denk ik graag over mee! Kun je kort vertellen wat je doet en wat je wilt bereiken?', bericht);
+            };
+            keuze.append(b);
+        });
+        gesprek.append(keuze);
+    }
+    function bericht() {
+        invoer('<label><span class="pr-onzicht">Je bericht</span><textarea rows="3" required data-fout="Typ eerst even je bericht." placeholder="Typ hier je bericht"></textarea></label><p class="pr-fout" role="alert"></p><button class="btn btn-p">Volgende</button>', () => {
+            data.bericht = form.querySelector('textarea').value.trim();
+            form.innerHTML = '';
+            zeg(data.bericht, 'pr-jij');
+            antwoord('Dank je wel! Wie ben je en hoe kan ik je het beste bereiken?', gegevens);
+        });
+    }
+    function gegevens() {
+        invoer('<label>Je naam<input name="naam" autocomplete="name" required data-fout="Vul nog even je naam in."></label><label>Je e-mailadres of telefoonnummer<input name="contact" autocomplete="email" required pattern="(.+@.+\\..+|[0-9 \\+\\(\\)\\-]{8,})" data-fout="Vul een e-mailadres of telefoonnummer in waarop ik je kan bereiken."></label><p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p><p class="pr-fout" role="alert"></p><button class="btn btn-p">Verstuur</button><small>We gebruiken je gegevens alleen om te reageren. Lees ook onze <a href="privacy.html">privacyverklaring</a>.</small>', verstuur);
+    }
+    async function verstuur() {
+        const b = form.querySelector('.btn'), v = n => form.elements[n].value.trim();
+        data.naam = v('naam'); data.contact = v('contact');
+        b.disabled = true;
+        try {
+            if (!window.MB_VOORBEELD) {
+                const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'chat', 'bot-field': v('bot-field'), ...data, pagina: location.pathname }).toString() });
+                if (!r.ok) throw r.status;
+            }
+            form.innerHTML = '';
+            q('.pr-dicht').focus({ preventScroll: true });
+            zeg(data.naam + ', ' + data.contact, 'pr-jij');
+            antwoord(window.MB_VOORBEELD ? 'Dit is het voorbeeld van je website, dus er is niets verstuurd. Straks leest een bezoeker hier: “Je bericht is binnen. Ik neem op een werkdag zo snel mogelijk contact met je op!”' : 'Je bericht is binnen. Ik neem op een werkdag zo snel mogelijk contact met je op!');
+        } catch (e) {
+            b.disabled = false;
+            form.querySelector('.pr-fout').textContent = 'Het versturen lukt nu even niet. Probeer het nog een keer of stuur me een WhatsApp-bericht.';
+        }
+    }
+
+    const tipWeg = () => { el.classList.remove('tip'); try { sessionStorage.setItem('mb_chat_tip', '1'); } catch (e) {} };
+    function open(aan) {
+        if (aan) { terug = document.activeElement && document.activeElement !== document.body && !el.querySelector('.pr-tip').contains(document.activeElement) ? document.activeElement : knop; tipWeg(); }
+        venster.hidden = !aan;
+        el.classList.toggle('open', aan);
+        knop.setAttribute('aria-expanded', aan);
+        if (!aan) return terug.focus({ preventScroll: true });
+        if (!gestart) start();
+        (form.querySelector('input, textarea') || gesprek.querySelector('button') || q('.pr-dicht')).focus({ preventScroll: true });
+    }
+    knop.onclick = () => open(venster.hidden);
+    q('.pr-tip-open').onclick = () => open(true);
+    q('.pr-weg').onclick = tipWeg;
+    q('.pr-dicht').onclick = () => open(false);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && !venster.hidden) open(false); });
+    // Het laatste bericht blijft in beeld als het invulveld groter wordt
+    new ResizeObserver(() => { gesprek.scrollTop = gesprek.scrollHeight; }).observe(gesprek);
+    document.querySelectorAll('[data-praat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); open(true); }));
+
+    // Eén keer per bezoek een korte uitnodiging, pas als iemand even aan het lezen is
+    let gezien = false;
+    try { gezien = !!sessionStorage.getItem('mb_chat_tip'); } catch (e) {}
+    if (!gezien) setTimeout(() => venster.hidden && el.classList.add('tip'), 8000);
 }
 
 /* Advertenties per kanaal: de telefoons schuiven door */
@@ -456,7 +569,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initWissel();
     initKanalen();
     initVideo();
-    initBel();
+    initPraat();
     initContactForm();
     initCookieBanner();
 });

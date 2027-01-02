@@ -110,6 +110,7 @@ function buildFooter() {
                 </div>
                 <div class="footer-socials">${socials}</div>
             </div>
+            <svg class="footer-naam" viewBox="0 0 1000 150" aria-hidden="true"><text x="-4" y="118" textLength="1004" lengthAdjust="spacingAndGlyphs">Marketing Brainz</text></svg>
         </div>
     </footer>`;
 }

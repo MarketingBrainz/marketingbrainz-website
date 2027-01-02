@@ -716,3 +716,58 @@ a.info-item:hover .ii-value { color: var(--link); }
     .marquee { overflow-x: auto; }
     .marquee ul, .typt i { animation: none; }
 }
+
+/* ============================================================
+   EEN GEHEEL: vaste sectiekop, doelen, oplichtende tekst en de lijn
+   ============================================================ */
+.kop { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 18px clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(40px, 5vw, 68px); }
+.kop .title, .kop .subtitle { margin-bottom: 0; }
+.kop .title { max-width: 15em; }
+.section.vervolg { padding-top: 0; }
+.change-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: end; gap: 28px clamp(28px, 5vw, 80px); }
+.change-title { margin-bottom: 0; }
+.oplicht { font-family: var(--heading); font-weight: 500; font-size: clamp(1.35rem, 2vw, 1.75rem); line-height: 1.38; letter-spacing: -.01em; text-wrap: pretty; }
+.oplicht span { transition: opacity .45s; } .oplicht .uit { opacity: .2; }
+
+.toon-tabs { justify-content: space-between; }
+.herken { max-width: none; } .herken-anders { max-width: none; }
+
+.doelen { position: relative; display: grid; align-content: space-between; min-height: 440px; border-top: 1px solid var(--line); }
+.doel { width: 50%; display: grid; border-bottom: 1px solid var(--line); }
+.doel h3 { display: grid; }
+.doel button { display: flex; align-items: center; justify-content: space-between; gap: 20px; width: 100%; min-height: 108px; padding: 16px 28px 16px 0; border: 0; background: none; color: var(--mut); font: 600 clamp(1.45rem, 2.3vw, 2rem)/1.15 var(--heading); letter-spacing: -.018em; text-align: left; cursor: pointer; transition: color .25s, padding .35s; }
+.doel button::after { content: ''; flex: none; width: 12px; height: 12px; border: solid currentColor; border-width: 2.5px 2.5px 0 0; rotate: 45deg; opacity: 0; transition: opacity .25s; }
+.doel button:hover { color: var(--fg); }
+.doel.aan button { color: var(--fg); } .doel.aan button::after { opacity: 1; }
+.doel-in { position: absolute; inset: -1px 0 0 50%; display: flex; align-items: flex-end; padding: clamp(28px, 3.6vw, 52px); border-radius: 8px; background: var(--lila); color: var(--ink); overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.doel-in::before { content: ''; position: absolute; right: -14%; top: -22%; width: 82%; aspect-ratio: 295/205; background: url(../brain.svg) center / contain no-repeat; opacity: .13; }
+.doel-in > div { position: relative; }
+.doel-in h4 { font: 600 clamp(1.9rem, 3vw, 2.7rem)/1.06 var(--heading); letter-spacing: -.025em; margin-bottom: 14px; }
+.doel-in p { font-size: 1.16rem; max-width: 34em; color: #201e33; margin-bottom: 28px; text-wrap: pretty; }
+.doel-in .btn-p { background: var(--ink); color: #fff; } .doel-in .btn-p:hover { background: #fff; color: var(--ink); }
+.aan .doel-in { opacity: 1; visibility: visible; }
+.js .aan .doel-in > div { animation: opkomen .5s cubic-bezier(.2,.8,.2,1); }
+@keyframes opkomen { from { opacity: 0; transform: translateY(16px); } }
+
+.ai-slot { margin-top: clamp(28px, 3vw, 40px); }
+.samen { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: clamp(40px, 5vw, 80px); align-items: center; }
+.samen .tijdlijn { display: block; }
+.samen .stap-in { padding-bottom: clamp(16px, 1.8vw, 26px); }
+.samen .cta-buttons { margin-top: 36px; }
+
+.heeft-lijn { position: relative; }
+.lijn { position: absolute; z-index: 1; top: 0; left: 0; width: 100%; pointer-events: none; overflow: visible; }
+.lijn path { fill: none; stroke: #9d9bff; stroke-width: 2.5; stroke-linecap: round; }
+.lijn circle { fill: #9d9bff; stroke: #9d9bff55; stroke-width: 12; }
+
+@media (max-width: 900px) {
+    .kop, .change-grid, .samen { grid-template-columns: minmax(0,1fr); }
+    .doelen { min-height: 0; display: block; }
+    .doel { width: auto; }
+    .doel button { min-height: 76px; padding-right: 6px; }
+    .doel button::after { opacity: 1; rotate: 135deg; transition: rotate .3s; } .doel.aan button::after { rotate: -45deg; }
+    .doel-in { position: relative; inset: auto; display: none; margin-bottom: 22px; padding: 28px 24px; } .aan .doel-in { display: block; }
+}
+@media (max-width: 680px) { .toon-tabs { justify-content: flex-start; gap: 0 22px; } .lijn path { stroke-width: 2; } .lijn circle { r: 4px; stroke-width: 8; } }
+@media (prefers-reduced-motion: reduce) { .js .aan .doel-in > div { animation: none; } }
+@media (max-width: 600px) { .redenen li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px 16px; } .redenen svg { width: 30px; height: 30px; margin: 0; grid-row: span 2; } .redenen h3 { font-size: 1.35rem; margin: 0; align-self: center; } }

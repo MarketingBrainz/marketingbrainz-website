@@ -397,14 +397,7 @@ a.card:hover { border-color: var(--ico); }
 .step p { color: var(--mut); }
 
 /* ── Eén vast contactpersoon ── */
-/* Waarom Marketing Brainz: zes redenen in een vlak */
 .waarom-kop { margin-inline: auto; text-align: center; } .waarom-kop .subtitle { margin-inline: auto; }
-.redenen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1px; background: #0b0a1040; border-radius: 8px; overflow: hidden; }
-.redenen li { background: var(--lila); color: var(--ink); padding: clamp(28px, 3vw, 44px); }
-.redenen svg { display: block; margin-bottom: 26px; }
-.redenen h3 { font-family: var(--heading); font-weight: 600; line-height: 1.15; font-size: 1.55rem; margin-bottom: 10px; } .redenen p { color: #201e33; line-height: 1.6; text-wrap: pretty; }
-@media (max-width: 960px) { .redenen { grid-template-columns: repeat(2, minmax(0,1fr)); } }
-@media (max-width: 600px) { .redenen { grid-template-columns: minmax(0,1fr); } .redenen li { padding: 24px 22px; } .redenen svg { margin-bottom: 14px; } }
 
 .vast { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: clamp(40px, 7vw, 104px); align-items: center; }
 .beloftes { list-style: none; margin: 34px 0; border-top: 1px solid var(--line); }
@@ -460,7 +453,7 @@ body:has(.cookie-banner) .bel, body:has(.nav-links.open) .bel { visibility: hidd
 .gb-stars, .rt-stars { color: var(--star); letter-spacing: 2px; }
 .gb-sub { color: var(--mut); }
 .rv-kop { max-width: none; display: flex; justify-content: space-between; align-items: end; gap: 24px 48px; flex-wrap: wrap; }
-.rv-kop .title { margin: 0; }
+.rv-kop .title { margin: 0; font-size: clamp(2.1rem, 3.9vw, 3.25rem); }
 /* Zonder JavaScript staan alle reviews gewoon onder elkaar */
 .rv { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; }
 .rv + .rv { margin-top: 56px; }
@@ -722,7 +715,7 @@ a.info-item:hover .ii-value { color: var(--link); }
    ============================================================ */
 .kop { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 18px clamp(28px, 5vw, 80px); align-items: end; margin-bottom: clamp(40px, 5vw, 68px); }
 .kop .title, .kop .subtitle { margin-bottom: 0; }
-.kop .title { max-width: 15em; }
+.kop .title { max-width: 15em; font-size: clamp(2.1rem, 3.9vw, 3.25rem); }
 .section.vervolg { padding-top: 0; }
 .change-grid { grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); align-items: end; gap: 28px clamp(28px, 5vw, 80px); }
 .change-title { margin-bottom: 0; }
@@ -770,4 +763,29 @@ a.info-item:hover .ii-value { color: var(--link); }
 }
 @media (max-width: 680px) { .toon-tabs { justify-content: flex-start; gap: 0 22px; } .lijn path { stroke-width: 2; } .lijn circle { r: 4px; stroke-width: 8; } }
 @media (prefers-reduced-motion: reduce) { .js .aan .doel-in > div { animation: none; } }
-@media (max-width: 600px) { .redenen li { display: grid; grid-template-columns: 30px minmax(0,1fr); gap: 6px 16px; } .redenen svg { width: 30px; height: 30px; margin: 0; grid-row: span 2; } .redenen h3 { font-size: 1.35rem; margin: 0; align-self: center; } }
+
+/* ── Zes redenen: rustig raster met lijntekeningen in de stijl van de lijn ── */
+.redenen { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(44px, 4.6vw, 68px) clamp(20px, 2vw, 28px); }
+.redenen svg { display: block; width: 100%; aspect-ratio: 16/10; padding: 9% 14%; margin-bottom: 24px; border-radius: 8px; background: var(--soft); transition: background .3s; }
+.redenen h3 { font: 600 clamp(1.4rem, 1.9vw, 1.65rem)/1.15 var(--heading); letter-spacing: -.018em; margin-bottom: 8px; }
+.redenen p { color: var(--mut); max-width: 36ch; text-wrap: pretty; }
+.redenen .l { fill: none; stroke: #9d9bff; stroke-width: 2.5; stroke-linecap: round; }
+.redenen .h { fill: none; stroke: var(--line); stroke-width: 1; }
+.redenen .n { fill: #9d9bff; } .redenen .p { fill: var(--fg); } .redenen .v { fill: #9d9bff; opacity: .35; }
+.redenen .b { stroke-width: 9; stroke-linecap: butt; } .redenen .laag { stroke: var(--fg); }
+.redenen .puls { fill: var(--fg); offset-path: path('M26 56C54 8 126 8 154 56C126 104 54 104 26 56'); animation: rondje 3.6s linear infinite; }
+@keyframes rondje { to { offset-distance: 100%; } }
+.js .redenen .l { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1) .25s; }
+.js .redenen .visible .l { stroke-dashoffset: 0; }
+.js .redenen .p, .js .redenen .v { opacity: 0; transition: opacity .5s .9s; }
+.js .redenen .visible .p { opacity: 1; } .js .redenen .visible .v { opacity: .35; }
+@media (max-width: 900px) { .redenen { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 600px) {
+    .redenen { grid-template-columns: minmax(0,1fr); gap: 26px; }
+    .redenen li { display: grid; grid-template-columns: 104px minmax(0,1fr); gap: 6px 18px; align-content: start; }
+    .redenen svg { grid-row: span 2; aspect-ratio: 1; padding: 8px; margin: 0; }
+    .redenen li:not(:nth-child(5)) .l:not(.b) { stroke-width: 3.6; }
+    .redenen h3 { font-size: 1.3rem; margin: 0; }
+    .redenen p { line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) { .js .redenen .l { stroke-dashoffset: 0; } .js .redenen .p { opacity: 1; } .js .redenen .v { opacity: .35; } .redenen .puls { animation: none; } }

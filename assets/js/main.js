@@ -110,7 +110,6 @@ function buildFooter() {
                 </div>
                 <div class="footer-socials">${socials}</div>
             </div>
-            <svg class="footer-naam" viewBox="0 0 1000 150" aria-hidden="true"><text x="-4" y="118" textLength="1004" lengthAdjust="spacingAndGlyphs">Marketing Brainz</text></svg>
         </div>
     </footer>`;
 }
@@ -338,10 +337,10 @@ function initKanalen() {
     vak.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
     vak.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) toon(nu + (d < 0 ? 1 : -1)); }, { passive: true });
     new IntersectionObserver(e => { zicht = e[0].isIntersecting; }, { threshold: .4 }).observe(vak);
-    /* De advertenties blijven doorlopen: een video staat 7 seconden in beeld, een foto 4 */
+    /* De advertenties blijven doorlopen: een video staat 3,5 seconde in beeld, een foto 2,4 */
     setInterval(() => {
         if (!zicht || stil || document.hidden) { sinds = Date.now(); return; }
-        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 7000 : 4000)) toon(nu + 1);
+        if (Date.now() - sinds > (tel[nu].querySelector('video') ? 3500 : 2400)) toon(nu + 1);
     }, 250);
 }
 

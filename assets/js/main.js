@@ -45,7 +45,6 @@ function buildNav(active) {
     const isExp = active === 'expertises' || EXPERTISES.some(e => e.url === active);
     return `
     <nav class="nav" id="nav">
-        <div class="nav-top"><div class="container"><a href="tel:${SITE.phoneRaw}">Bel of app: ${SITE.phone}</a><a href="mailto:${SITE.email}">${SITE.email}</a></div></div>
         <div class="container">
             <a href="index.html" class="nav-logo" aria-label="Marketing Brainz home"><img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz"></a>
             <ul class="nav-links" id="navLinks">

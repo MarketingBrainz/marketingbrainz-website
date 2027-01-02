@@ -14,7 +14,7 @@
     --body: 'Figtree', 'Segoe UI', sans-serif;
 
     --nav-h: 76px;
-    --top: 40px;
+    --top: 0px;
     --pad: clamp(72px, 9vw, 136px);
     --gut: max(20px, 4vw);
     --r: 18px;
@@ -88,10 +88,6 @@ a { color: inherit; }
 .nav { position: fixed; inset: 0 0 auto 0; z-index: 1000; border-bottom: 1px solid transparent; transition: border-color .3s, transform .3s; }
 .nav.scrolled { border-color: var(--line); transform: translateY(calc(-1 * var(--top))); }
 .nav .container { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
-.nav-top { background: var(--lila); color: var(--ink); font-size: .95rem; }
-.nav .nav-top .container { height: var(--top); gap: 28px; justify-content: flex-end; }
-.nav-top a { text-decoration: none; font-weight: 600; line-height: var(--top); }
-.nav-top a:hover { text-decoration: underline; }
 .nav-logo img { height: 48px; width: auto; }
 .logo-l { display: var(--ll); } .logo-d { display: var(--ld); }
 .nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
@@ -614,7 +610,6 @@ a.info-item:hover .ii-value { color: var(--link); }
 }
 @media (max-width: 900px) {
     :root { --top: 0px; }
-    .nav-top { display: none; }
     .nav.scrolled { transform: none; }
     .change-grid, .cta-grid { grid-template-columns: minmax(0,1fr); }
     .cta-foto { justify-self: center; margin-top: 12px; }

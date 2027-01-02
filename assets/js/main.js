@@ -36,7 +36,9 @@ const EXPERTISES = [
     { name: 'Google Advertising', url: 'google-advertising.html' },
     { name: 'Social Media Beheer', url: 'social-media-beheer.html' },
     { name: 'Branding & Design', url: 'branding-en-design.html' },
-    { name: 'AI & Automatisering', url: 'ai-en-automatisering.html' }
+    { name: 'Data & Tracking', url: 'data-en-tracking.html' },
+    { name: 'AI & Automatisering', url: 'ai-en-automatisering.html' },
+    { name: 'Eventmarketing', url: 'eventmarketing.html' }
 ];
 
 /* ----- 2. NAVIGATIE OPBOUWEN ----- */
@@ -58,6 +60,7 @@ function buildNav(active) {
                         ${sub}
                     </ul>
                 </li>
+                <li><a href="klantcases.html" class="toplink ${active==='klantcases'?'active':''}">Klantcases</a></li>
                 <li><a href="contact.html" class="toplink ${active==='contact'?'active':''}">Contact</a></li>
                 <li><a href="contact.html" class="nav-cta">Even brainstormen?</a></li>
             </ul>
@@ -77,7 +80,7 @@ function buildFooter() {
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img class="logo-l" src="logo.png" alt="Marketing Brainz"><img class="logo-d" src="logo-dark.png" alt="Marketing Brainz">
-                    <p>Jouw fullservice online marketing bureau in Alkmaar.</p>
+                    <p>Persoonlijk online marketingbureau uit Alkmaar. Slimme marketing, meetbare groei.</p>
                 </div>
                 <div class="footer-col">
                     <h4>Expertises</h4>
@@ -89,6 +92,8 @@ function buildFooter() {
                         <li><a href="index.html">Home</a></li>
                         <li><a href="over-ons.html">Over ons</a></li>
                         <li><a href="expertises.html">Expertises</a></li>
+                        <li><a href="klantcases.html">Klantcases</a></li>
+                        <li><a href="brainz-check.html">Brainz Check</a></li>
                         <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
@@ -211,13 +216,11 @@ function initReviews() {
     uit(matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-/* "... verandert. Wij veranderen mee." */
-
-/* Online marketing verandert: elke keer een ander kanaal */
+/* Goede marketing begint met begrijpen wat ... nodig heeft: elke keer een ander bedrijf */
 function initWissel() {
     const el = document.getElementById('wissel');
     if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const woorden = ['Online marketing', 'Instagram', 'Facebook', 'TikTok', 'Snapchat', 'Reddit', 'Google'];
+    const woorden = el.dataset.woorden.split('|');
     let i = 0, zicht = false;
     new IntersectionObserver(e => { zicht = e[0].isIntersecting; }).observe(el);
     setInterval(() => {
@@ -372,10 +375,7 @@ function initPraat() {
         data.naam = v('naam'); data.contact = v('contact');
         b.disabled = true;
         try {
-            if (!window.MB_VOORBEELD) {
-                const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'chat', 'bot-field': v('bot-field'), ...data, pagina: location.pathname }).toString() });
-                if (!r.ok) throw r.status;
-            }
+            await stuurBericht({ 'bot-field': v('bot-field'), ...data });
             form.innerHTML = '';
             q('.pr-dicht').focus({ preventScroll: true });
             zeg(data.naam + ', ' + data.contact, 'pr-jij');
@@ -425,11 +425,87 @@ function initVideo() {
     v.forEach(x => { x.muted = true; io.observe(x); new MutationObserver(kijk).observe(x.closest('.iph'), { attributeFilter: ['class'] }); });
 }
 
+/* Brainz Check: zeven vragen, daarna een beknopt advies op basis van vaste regels. Er wordt niets verstuurd tot iemand zelf gegevens invult. */
+const CHECK = [
+    ['bedrijf', 'Wat voor bedrijf heb je?', ['Evenement of festival', 'Webshop', 'Sportschool of studio', 'Makelaardij', 'Horeca of leisure', 'Lokale onderneming', 'Zakelijke dienstverlening']],
+    ['doel', 'Wat is je belangrijkste doelstelling?', ['Meer tickets verkopen', 'Meer online verkopen', 'Meer aanvragen of leden', 'Meer naamsbekendheid']],
+    ['kanalen', 'Op welke kanalen ben je momenteel actief?', ['Facebook of Instagram', 'TikTok of Snapchat', 'LinkedIn', 'Google Ads', 'Nog geen van deze'], true],
+    ['budget', 'Hoeveel investeer je maandelijks in advertenties?', ['Nog niets', 'Tot € 500', '€ 500 tot € 2.500', 'Meer dan € 2.500']],
+    ['kosten', 'Weet je wat een nieuwe klant je kost?', ['Ja, precies', 'Ongeveer', 'Nee']],
+    ['meten', 'Meet je alle belangrijke acties op je website?', ['Ja', 'Een deel', 'Nee, of ik weet het niet']],
+    ['knelpunt', 'Waar loop je momenteel tegenaan?', ['Ik weet niet wat mijn marketing oplevert', 'Ik krijg bezoekers, maar weinig aanvragen of verkopen', 'Ik heb te weinig tijd voor social media', 'Mijn advertenties worden duurder', 'Ik weet niet waar ik moet beginnen']]
+];
+function checkAdvies(a) {
+    const uit = [], k = a.kanalen || [], zet = (t, p, url, l) => { if (uit.length < 3 && !uit.some(u => u.url === url)) uit.push({ t, p, url, l }); };
+    const event = a.bedrijf.startsWith('Evenement') || a.doel.includes('tickets'), google = k.includes('Google Ads');
+    if (a.knelpunt.includes('oplevert') || a.meten.startsWith('Nee')) zet('Breng eerst je metingen op orde.', 'Zonder goede metingen weet je niet welke campagne een aanvraag of verkoop oplevert. Daarna kun je gerichter kiezen waar je budget naartoe gaat.', 'data-en-tracking.html', 'Data & Tracking');
+    if (a.knelpunt.includes('bezoekers')) zet('Onderzoek waar bezoekers afhaken.', 'Je hebt al aandacht. Een duidelijkere pagina, een sterker aanbod of een eenvoudiger formulier kan meer opleveren dan extra bezoekers.', 'branding-en-design.html', 'Branding & Design');
+    if (a.knelpunt.includes('tijd')) zet('Werk met een vaste contentplanning.', 'Met een maandplanning blijf je zichtbaar zonder dat je er iedere dag mee bezig bent. Je kunt dit ook volledig uitbesteden.', 'social-media-beheer.html', 'Social Media Beheer');
+    if (a.knelpunt.includes('duurder')) zet('Test nieuwe beelden en doelgroepen.', 'Wie dezelfde advertentie te vaak ziet, reageert minder. Nieuwe varianten laten zien wat op dit moment aanslaat.', 'social-advertising.html', 'Social Advertising');
+    if (event) zet('Bouw je campagne op per fase van de ticketverkoop.', 'Begin met een pre-registratie en stem je campagnes af op het verloop van de verkoop. Zo zie je op tijd of je op koers ligt.', 'eventmarketing.html', 'Eventmarketing');
+    if (!google && !event && !a.doel.includes('naams')) zet('Word zichtbaar bij mensen die al zoeken.', a.bedrijf === 'Webshop' ? 'Met Google Search en Shopping bereik je mensen die gericht zoeken naar producten zoals die van jou.' : 'Met Google Ads bereik je mensen op het moment dat ze zoeken naar wat jij aanbiedt.', 'google-advertising.html', 'Google Advertising');
+    if (k.includes('Nog geen van deze') || a.budget === 'Nog niets' || a.knelpunt.includes('beginnen')) zet('Begin met één of twee kanalen.', 'Kies de kanalen waar jouw doelgroep het meest actief is en start met een budget waarmee je kunt testen. Uitbreiden kan daarna altijd nog.', 'social-advertising.html', 'Social Advertising');
+    if (a.kosten !== 'Ja, precies' || a.meten !== 'Ja') zet('Bereken wat een nieuwe klant mag kosten.', 'Met die grens beoordeel je iedere campagne op wat het je bedrijf oplevert.', 'data-en-tracking.html', 'Data & Tracking');
+    zet('Breng je merk vaker onder de aandacht.', 'Met goede content en gerichte advertenties bouw je herkenning op bij mensen die je nog niet kennen.', 'social-advertising.html', 'Social Advertising');
+    zet('Laat AI je helpen met terugkerend werk.', 'Denk aan rapportages en het uitwerken van nieuwe varianten. Zo houd je meer tijd over voor strategie.', 'ai-en-automatisering.html', 'AI & Automatisering');
+    return uit;
+}
+function stuurBericht(velden) {
+    if (window.MB_VOORBEELD) return Promise.resolve();
+    return fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ 'form-name': 'chat', pagina: location.pathname, ...velden }).toString() }).then(r => { if (!r.ok) throw r.status; });
+}
+function initCheck() { document.querySelectorAll('[data-check]').forEach(startCheck); }
+function startCheck(el) {
+    const a = {};
+    let i = 0;
+    const focus = () => { const h = el.querySelector('h3'); h.tabIndex = -1; h.focus({ preventScroll: true }); const r = el.getBoundingClientRect(); if (r.top < 80) scrollBy({ top: r.top - 100, behavior: 'smooth' }); };
+    function vraag(eerste) {
+        const [id, titel, opties, meer] = CHECK[i];
+        el.innerHTML = `<div class="ck-balk"><span>Vraag ${i + 1} van ${CHECK.length}</span><i><i style="width:${(i + 1) / CHECK.length * 100}%"></i></i></div><h3>${titel}</h3>${meer ? '<p class="ck-tip">Je kunt meerdere antwoorden kiezen.</p>' : ''}<div class="ck-opties">${opties.map(o => `<button type="button" aria-pressed="${[].concat(a[id] || []).includes(o)}">${o}</button>`).join('')}</div><div class="ck-voet">${i ? '<button type="button" class="ck-terug">Vorige vraag</button>' : ''}${meer ? '<button type="button" class="btn btn-p ck-verder">Volgende</button>' : ''}</div>`;
+        const verder = el.querySelector('.ck-verder'), knoppen = [...el.querySelectorAll('.ck-opties button')];
+        const kan = () => { if (verder) verder.disabled = !(a[id] || []).length; };
+        kan();
+        knoppen.forEach((b, n) => b.onclick = () => {
+            const o = opties[n];
+            if (!meer) { a[id] = o; return volgende(); }
+            const geen = opties[opties.length - 1], nu = a[id] || [];
+            a[id] = nu.includes(o) ? nu.filter(x => x !== o) : o === geen ? [geen] : [...nu.filter(x => x !== geen), o];
+            knoppen.forEach((k, m) => k.setAttribute('aria-pressed', a[id].includes(opties[m])));
+            kan();
+        });
+        if (verder) verder.onclick = volgende;
+        const t = el.querySelector('.ck-terug');
+        if (t) t.onclick = () => { i--; vraag(); };
+        if (!eerste) focus();
+    }
+    const volgende = () => { i++; i < CHECK.length ? vraag() : uitslag(); };
+    function uitslag() {
+        const adv = checkAdvies(a);
+        el.innerHTML = `<h3>Hier zie ik kansen voor jouw bedrijf.</h3><ol class="ck-advies">${adv.map(x => `<li><b>${x.t}</b><p>${x.p}</p><a class="textlink" href="${x.url}">Bekijk ${x.l.replace('&', '&amp;')}</a></li>`).join('')}</ol>
+        <form novalidate><p><b>Wil je dit persoonlijk bespreken?</b> Laat je gegevens achter, dan neem ik contact met je op.</p><div class="ck-velden"><label>Je naam<input name="naam" autocomplete="name" required></label><label>Je e-mailadres of telefoonnummer<input name="contact" autocomplete="email" required></label></div><p hidden><input name="bot-field" tabindex="-1" autocomplete="off"></p><p class="pr-fout" role="alert"></p><div class="ck-voet"><button class="btn btn-p">Bespreek mijn uitkomst</button><button type="button" class="ck-terug">Opnieuw beginnen</button></div><small>We gebruiken je gegevens en antwoorden alleen om te reageren. Lees ook onze <a href="privacy.html">privacyverklaring</a>.</small></form>`;
+        el.querySelector('.ck-terug').onclick = () => { Object.keys(a).forEach(k => delete a[k]); i = 0; vraag(); };
+        const f = el.querySelector('form'), fout = el.querySelector('.pr-fout');
+        f.onsubmit = async e => {
+            e.preventDefault();
+            const naam = f.elements.naam.value.trim(), contact = f.elements.contact.value.trim();
+            if (!naam) { fout.textContent = 'Vul nog even je naam in.'; return f.elements.naam.focus(); }
+            if (!/.+@.+\..+|^[0-9 +()\-]{8,}$/.test(contact)) { fout.textContent = 'Vul een e-mailadres of telefoonnummer in waarop ik je kan bereiken.'; return f.elements.contact.focus(); }
+            const b = f.querySelector('.btn'); b.disabled = true;
+            try {
+                await stuurBericht({ onderwerp: 'Brainz Check', naam, contact, 'bot-field': f.elements['bot-field'].value, bericht: CHECK.map(([id, t]) => `${t} ${[].concat(a[id]).join(', ')}`).join('\n') });
+                f.innerHTML = `<p class="ck-klaar" role="status">${window.MB_VOORBEELD ? 'Dit is het voorbeeld van je website, dus er is niets verstuurd.' : 'Je uitkomst is binnen. Ik neem op een werkdag zo snel mogelijk contact met je op!'}</p>`;
+            } catch (x) { b.disabled = false; fout.textContent = 'Het versturen lukt nu even niet. Probeer het nog een keer of stuur me een WhatsApp-bericht.'; }
+        };
+        focus();
+    }
+    vraag(true);
+}
+
 function initKanalen() {
     const el = document.querySelector('.toon');
     if (!el) return;
     const tel = [...el.querySelectorAll('.iph')], tabs = [...el.querySelectorAll('.toon-tabs button')];
-    const n = tel.length, balk = el.querySelector('.toon-tabs');
+    const n = tel.length, balk = el.querySelector('.toon-tabs'), tekst = document.getElementById('toonTekst');
     let nu = 0, zicht = false, sinds = Date.now();
     const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const toon = i => {
@@ -437,6 +513,7 @@ function initKanalen() {
         tel.forEach((t, k) => { t.classList.toggle('nu', k === nu); t.classList.toggle('voor', k === (nu - 1 + n) % n); t.classList.toggle('na', k === (nu + 1) % n); });
         tabs.forEach(t => t.setAttribute('aria-pressed', t.dataset.k === tel[nu].dataset.k));
         const t = tabs.find(t => t.dataset.k === tel[nu].dataset.k);
+        if (tekst.textContent !== t.dataset.t) tekst.textContent = t.dataset.t;
         balk.scrollTo({ left: t.offsetLeft - (balk.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
     };
     /* Een kanaal kiezen: naar de eerstvolgende advertentie van dat kanaal */
@@ -556,6 +633,16 @@ function bijScroll(f) {
     f();
 }
 
+/* Links naar een plek op dezelfde pagina */
+function initSpring() {
+    document.querySelectorAll('[data-spring]').forEach(a => a.addEventListener('click', e => {
+        const doel = document.querySelector(a.getAttribute('href'));
+        if (!doel) return;
+        e.preventDefault(); e.stopPropagation();
+        doel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+}
+
 /* ----- 6. START ----- */
 document.addEventListener('DOMContentLoaded', () => {
     initChrome();
@@ -570,6 +657,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initKanalen();
     initVideo();
     initPraat();
+    initCheck();
+    initSpring();
     initContactForm();
     initCookieBanner();
 });

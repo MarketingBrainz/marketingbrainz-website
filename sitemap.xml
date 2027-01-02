@@ -2,47 +2,67 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://marketingbrainz.nl/</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/expertises.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/social-advertising.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/google-advertising.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/social-media-beheer.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/branding-en-design.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/over-ons.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/contact.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://marketingbrainz.nl/ai-en-automatisering.html</loc>
-    <lastmod>2027-01-01</lastmod>
+    <lastmod>2027-01-02</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://marketingbrainz.nl/klantcases.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://marketingbrainz.nl/eventmarketing.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://marketingbrainz.nl/data-en-tracking.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://marketingbrainz.nl/brainz-check.html</loc>
+    <lastmod>2027-01-02</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

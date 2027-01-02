@@ -172,8 +172,8 @@
     }
     function start() { if (!loopt && !rustig) { loopt = true; vorige = performance.now(); requestAnimationFrame(lus); } }
     function zeg() {
-        const v = +range.value, t = v < 25 ? 'Mooi mensenwerk, maar het kan slimmer.' : v > 75 ? 'Alleen AI? Dan mis je het gevoel.' : 'Het beste van beide.';
-        if (say.textContent !== t) say.textContent = t;
+        const v = +range.value, t = v > 88 ? 'Razendsnel in het verwerken van data.' : v > 62 ? 'Meer inzichten in minder tijd.' : v >= 38 ? 'Het beste van beide.' : v >= 12 ? 'Creativiteit, ervaring en persoonlijk inzicht.' : 'Strategie begint met het begrijpen van mensen.';
+        if (say.textContent !== t) { say.textContent = t; range.setAttribute('aria-valuetext', t); }
     }
     const pak = () => { zelf = performance.now(); };
     range.addEventListener('pointerdown', pak);
@@ -185,7 +185,6 @@
     canvas.addEventListener('pointerleave', () => { if (muis) muis.raak = false; });
 
     kleuren();
-    new MutationObserver(() => { kleuren(); if (rustig) teken(0, 0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-pal'] });
     new ResizeObserver(() => {
         const r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
         if (!r.width) return;

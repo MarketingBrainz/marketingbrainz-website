@@ -421,22 +421,7 @@ function initCookieBanner() {
 }
 
 
-/* ----- 5c. EEN GEHEEL: doel kiezen, tekst die oplicht en de lijn door de pagina ----- */
-function initDoelen() {
-    const el = document.querySelector('.doelen');
-    if (!el) return;
-    const alle = [...el.querySelectorAll('.doel')];
-    el.addEventListener('click', e => {
-        const b = e.target.closest('.doel button');
-        if (!b) return;
-        alle.forEach(d => {
-            const aan = d.contains(b);
-            d.classList.toggle('aan', aan);
-            d.querySelector('button').setAttribute('aria-expanded', aan);
-        });
-    });
-}
-
+/* ----- 5c. TEKST DIE OPLICHT ----- */
 /* Woord voor woord oplichten tijdens het scrollen */
 function initOplicht() {
     const el = document.getElementById('oplicht');
@@ -459,60 +444,6 @@ function bijScroll(f) {
     f();
 }
 
-/* De lijn uit het brein loopt van sectie naar sectie mee en eindigt bij de afsluiter */
-function initLijn() {
-    const eerste = document.querySelector('.change');
-    if (!eerste) return;
-    const thuis = eerste.parentElement, doel = thuis.querySelector('.cta-section');
-    const NS = 'http://www.w3.org/2000/svg', rustig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const svg = document.createElementNS(NS, 'svg'), pad = document.createElementNS(NS, 'path'), punt = document.createElementNS(NS, 'circle');
-    svg.setAttribute('class', 'lijn'); svg.setAttribute('aria-hidden', 'true'); punt.setAttribute('r', 6);
-    svg.append(pad, punt); thuis.append(svg); thuis.classList.add('heeft-lijn');
-    let lang = 0, tabel = [], begin = 0, maat = '';
-    const meet = () => {
-        const W = thuis.clientWidth, top = thuis.getBoundingClientRect().top;
-        if (!W) return;
-        const vak = [...thuis.querySelectorAll(':scope > section')].filter(s => !s.classList.contains('hero'));
-        const y = vak.map(s => s.getBoundingClientRect().top - top);
-        const nieuw = W + '|' + y.map(Math.round);
-        if (nieuw === maat) return;
-        maat = nieuw;
-        const c = thuis.querySelector('.change .container'), gut = parseFloat(getComputedStyle(c).paddingLeft), kant = c.getBoundingClientRect().left + gut;
-        const weg = Math.min(56, kant * .55), x = [weg, W - weg];
-        const ruim = Math.min(120, W * .075 + 20);
-        begin = y[0];
-        let k = 0, d = `M${W / 2} ${y[0]}C${W / 2} ${y[0] + ruim * .7} ${x[0]} ${y[0] + ruim * .1} ${x[0]} ${y[0] + ruim}`;
-        vak.slice(1, -1).forEach((s, i) => {
-            if (s.classList.contains('vervolg')) return;
-            const b = y[i + 1], a = x[k], n = x[k ^= 1];
-            d += `V${b - ruim * .8}C${a} ${b + ruim * .35} ${n} ${b - ruim * .35} ${n} ${b + ruim * .8}`;
-        });
-        const eind = y[vak.length - 1];
-        d += `V${eind - ruim}C${x[k]} ${eind} ${W / 2} ${eind - ruim * .7} ${W / 2} ${eind}`;
-        svg.setAttribute('viewBox', `0 0 ${W} ${eind}`); svg.style.height = eind + 'px';
-        pad.setAttribute('d', d);
-        lang = pad.getTotalLength();
-        pad.style.strokeDasharray = lang;
-        // Hoogte per stukje lijn, zodat de punt gelijk oploopt met het scrollen
-        tabel = Array.from({ length: 601 }, (_, i) => pad.getPointAtLength(lang * i / 600).y);
-        for (let i = 1; i < tabel.length; i++) tabel[i] = Math.max(tabel[i], tabel[i - 1]);
-        teken();
-    };
-    const teken = () => {
-        if (!lang || !thuis.clientWidth) return;
-        const y = rustig ? 1e9 : innerHeight * .62 - thuis.getBoundingClientRect().top;
-        let i = tabel.findIndex(t => t > y);
-        let v = i < 0 ? 1 : i < 1 ? 0 : (i - 1 + (y - tabel[i - 1]) / (tabel[i] - tabel[i - 1] || 1)) / 600;
-        pad.style.strokeDashoffset = lang * (1 - v);
-        const p = pad.getPointAtLength(lang * v);
-        punt.setAttribute('cx', p.x); punt.setAttribute('cy', p.y);
-        punt.style.opacity = v > 0 && v < 1 ? 1 : 0;
-    };
-    new ResizeObserver(meet).observe(thuis);
-    meet();
-    bijScroll(teken);
-}
-
 /* ----- 6. START ----- */
 document.addEventListener('DOMContentLoaded', () => {
     initChrome();
@@ -521,9 +452,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initFaq();
     initReviews();
     initTijdlijn();
-    initDoelen();
     initOplicht();
-    initLijn();
     initChat();
     initWissel();
     initKanalen();
